@@ -1,0 +1,2047 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Hadwiger's (1957) Illumination Conjecture Holds for Polytopes Where No Direction Illuminates Three Vertices},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\card}{\#}
+
+\title[Illumination when no direction illuminates three points]{Hadwiger's (1957) Illumination Conjecture Holds for Polytopes Where No Direction Illuminates Three Vertices}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A20; Secondary 52C17, 52B11, 05C70}
+\keywords{Hadwiger illumination conjecture, illumination number, convex body, antipodal points, parallelotope, volume of unions of translates, matching, translates of probability measures, sumsets}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25705722}{December 28, 2026, 08:15 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/HSTXB.FHPCG}{mathpreprints.org/HSTXB.FHPCG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Hadwiger's illumination conjecture says that the boundary of every convex body in $\mathbb{R}^d$ can be illuminated by at most $2^d$ directions, and that $2^d$ directions are necessary only for parallelotopes. We prove this for every polytope in which no direction illuminates three vertices. More generally, let $X$ be a set of boundary points of a convex body $K$ such that no direction illuminates three points of $X$. We prove that the minimum number of directions illuminating $X$ is at most the volume of $K+X$ divided by the volume of $K$. This ratio is at most $2^d$, and $2^d$ directions are necessary precisely when $K$ is a parallelotope and $X$ contains every vertex of $K$. The minimum number of directions is also at most the least mass of a measure that majorizes all translates, by points of $X$, of any one probability measure on the interior of $K$. If $X$ consists of extreme points and some direction illuminates two of them, then this mass exceeds the minimum number of directions by a positive constant that does not depend on the probability measure. For products we characterize the finite sets $S$ of boundary points such that, for every set $X$ as above, each subset of $X\times S$ contains a subset with the same illumination number in which no direction illuminates three points. In dimension $d\ge3$ we also prove that every convex body that contains $2^d-1$ pairwise antipodal points and is not a parallelotope has illumination number exactly $2^d-1$, with no restriction on its other extreme points. Together with the volume bound this shows that $2^d-1$ directions illuminate any $2^d+2$ boundary points of a convex body in dimension $d\ge3$ that is not a parallelotope.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/HSTXB.FHPCG}{mathpreprints.org/HSTXB.FHPCG} and \href{https://github.com/david44hello/paper_hadwiger_illumination_no_triple/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-28, 08:17 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25705722}{doi:10.5281/zenodo.25705722} (latest \href{https://doi.org/10.5281/zenodo.25705721}{25705721}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hadwiger_illumination_no_triple/tree/v1}{GitHub v1}
+\item \textbf{2026-12-28, 18:35 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25725662}{doi:10.5281/zenodo.25725662} \textperiodcentered{} \href{https://github.com/david44hello/paper_hadwiger_illumination_no_triple/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_hadwiger_illumination_no_triple/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Let $K$ be a convex body in $\R^d$, $d\ge1$, that is, a compact convex set
+with nonempty interior. A nonzero vector $u$ \emph{illuminates} a boundary
+point $x\in\partial K$ when $x+su\in\intr K$ for some $s>0$. All sufficiently
+small positive steps then work. We also call such a vector a \emph{light}
+and say that it \emph{serves} $x$. The \emph{illumination number} $\I(K)$
+is the minimum number of lights that together serve the whole boundary.
+
+A \emph{parallelotope} is an invertible affine image of the cube $[0,1]^d$.
+Its illumination number is $2^d$. The illumination conjecture says that
+$\I(K)\le2^d$ for every convex body, and that equality holds only for
+parallelotopes. Hadwiger \cite{H} asked the question in 1957 for coverings by
+translates of the interior, Gohberg and Markus \cite{GM} stated the conjecture for
+coverings by smaller homothetic copies, and Boltyanski \cite{Bo} proved that
+the least number of such copies is $\I(K)$. Levi \cite{L} had settled the
+plane. In dimension three the bound of eight is due to Aiger, Har-Peled and
+\v{Z}u\v{z}i\'c \cite{AHZ}. In every dimension Gorodzha \cite{Go} proves the
+sharp bound $2^d$, with its equality case, for fractional illumination, and Korsky \cite{Ko}
+proves $\I(K)\le Cd\,2^d$ with an absolute constant $C$.
+
+\subsection*{Sets without an illuminated triple}
+Write $m(X)$ for the minimum number of lights needed to serve all points of a
+set $X\subseteq\partial K$, so that $m(\partial K)=\I(K)$, and set
+\[
+ V(X)=\frac{\vol(K+X)}{\vol K},\qquad K+X=\bigcup_{x\in X}(K+x)
+\]
+for finite $X$. Both quantities vanish for the empty set.
+Every boundary point has a relatively open neighborhood served by
+one light, so compactness provides a finite cover of the boundary.
+Consequently any set on which no direction illuminates three points
+is finite.
+
+\begin{theorem}\label{main}
+Let $K$ be a convex body in $\R^d$, and let $X\subseteq\partial K$ be a set
+such that no direction illuminates three distinct points of $X$. Then
+\[
+ m(X)\le V(X)\le 2^d.
+\]
+If $X$ consists of extreme points of $K$, equality in the first
+inequality holds precisely when no direction illuminates two points of $X$.
+In general, $m(X)=2^d$ holds precisely when $K$ is a parallelotope and
+$X$ contains every vertex of $K$.
+\end{theorem}
+
+A light serving a vertex of a polytope also serves every boundary point with positive
+coefficient on that vertex in a convex combination of the vertices, by convexity.
+Thus $\I(K)=m(X)$ if $K$ is a polytope with vertex set $X$, and
+Theorem~\ref{main} settles the conjecture for the following polytopes.
+
+\begin{corollary}\label{cor:polytopes}
+Let $K$ be a $d$-dimensional convex polytope such that no direction illuminates three
+of its vertices. Then $\I(K)\le2^d$, with equality precisely when $K$ is a
+parallelotope.
+\end{corollary}
+
+We assume no bound on the number of vertices, but the hypothesis implies one. Each light serves at most two
+points of $X$, so $\#X\le2m(X)\le2^{d+1}$ in Theorem~\ref{main}. The equality statement in
+Theorem~\ref{main} allows $X$ to contain further points. For example, all four
+vertices of a square and one edge midpoint satisfy the hypothesis on triples.
+The midpoint can share a light with a vertex even though the light count is four.
+
+\subsection*{One point short of the antipodal maximum}
+Two points of $K$ are \emph{antipodal in $K$} if some linear functional
+that is not constant on $K$ attains its minimum over $K$ at one of them and its
+maximum at the other. In other words, they lie on distinct parallel
+supporting hyperplanes of $K$. Such points cannot share a light. Danzer and Gr\"unbaum
+\cite[Satz II]{DG} proved that at most $2^d$ points are pairwise antipodal in $K$,
+and characterized equality. Our second theorem treats the next size.
+
+\begin{theorem}\label{antipodal}
+Let $d\ge3$. If a convex body $K\subset\R^d$ contains $2^d-1$ points
+pairwise antipodal in $K$, then
+\[
+  \I(K)=
+  \begin{cases}
+       2^d & \text{if $K$ is a parallelotope},\\
+       2^d-1 & \text{otherwise}.
+  \end{cases}
+\]
+\end{theorem}
+
+We allow $K$ to extend beyond the convex hull of the given $2^d-1$ points,
+without any hypothesis on its remaining boundary or on the number of its
+extreme points. For example, if $d\ge3$, a cube
+with one vertex cut off, retaining all other vertices, has illumination
+number exactly $2^d-1$. The two theorems together give a bound for arbitrary
+sets of at most $2^d+2$ boundary points, without the restriction on triples.
+
+\begin{corollary}\label{extra}
+Let $d\ge3$, and let $K\subset\R^d$ be a convex body that is not a parallelotope.
+Every set of at most $2^d+2$ boundary points of $K$ can be illuminated by at most $2^d-1$
+directions.
+\end{corollary}
+
+We do not settle the illumination conjecture in general. We also do not know
+whether $m(X)\le V(X)$ holds for every finite set of boundary points of every convex body. This would
+give the bound $2^d$ for all polytopes. Proposition~\ref{simplex} proves the inequality for all finite sets
+of points of a simplex.
+
+\subsection*{The proofs}
+For Theorem~\ref{main} we choose $t$ in the interior of $K$ at random and use the
+directions $t-x$ for a random selection of points $x\in X$. We count every
+unlit point and bound the number of coincident images. A random choice of one
+reference point per pair compensates for directed cycles that can
+arise in this count. This gives a lower bound for the volume ratio $V$ of each set
+with an odd number of points (Sections~\ref{sec:count}--\ref{sec:odd}), and the Tutte--Berge
+formula for matchings combines these bounds (Section~\ref{sec:lights}).
+The equality case needs a rigidity statement. A polytope $P$ with
+vertex set $Y$ is called \emph{vertex generated} if $P+Y=2P$.
+Artstein-Avidan, Falah and Slomka \cite[Lemmas 2.1--2.2]{V} prove that such a polytope
+is a parallelotope if $\#Y=2^d$, and that its faces are vertex generated.
+The following test requires only one vertex whose translate has interior disjoint from
+the others. We prove it in Section~\ref{sec:body}.
+
+\begin{theorem}\label{isolated}
+Let $P$ be a full-dimensional vertex-generated polytope. If one
+vertex admits no common light with any other vertex, then $P$ is a
+parallelotope.
+\end{theorem}
+
+For Theorem~\ref{antipodal} we compare volumes of translates indexed by one unlit
+point for each input $t$ (Section~\ref{sec:increment}). If the claimed upper bound failed, equality in
+an estimate for caps would force $K$ to be a polytope and determine how many of the $2^d-1$ points lie
+on each face that has a vertex outside this set (Section~\ref{sec:caps}). Following how the unlit
+vertex changes with $t$, we then reduce the problem to a cube whose missing corners are pairwise
+nonadjacent (Sections~\ref{sec:coords} and~\ref{sec:finish}).
+Corollary~\ref{extra} is proved in Section~\ref{sec:extra}.
+
+\subsection*{Every probability measure in place of volume}
+Volume plays no special role in the inequality $m(X)\le V(X)$. Let $\mu$ be a Borel probability measure
+with $\mu(\intr K)=1$. It may have atoms. Write $\mu_x$ for the translate of $\mu$ by $x$, that is, the law of $t+x$ for $t$ of law $\mu$.
+For a finite set $Y$ let $V_\mu(Y)$ be the least mass of a measure that majorizes $\mu_x$ for every $x\in Y$, in the order on measures.
+Equivalently, $V_\mu(Y)$ is the integral of the maximum of the densities of these translates relative to their sum. The least majorizing measure itself is called the \emph{envelope} of the translates. We put $V_\mu(\varnothing)=0$.
+For normalized volume on $K$ this is $V(Y)$. For the uniform measure on a finite nonempty set $F\subset\intr K$ it is $\#(F+Y)/\#F$.
+
+\begin{theorem}\label{measure}
+Let $X\subseteq\partial K$ be a set such that no direction illuminates three distinct points of $X$, and let $\mu$ be a
+Borel probability measure with $\mu(\intr K)=1$. Then
+\[
+ m(X)\le V_\mu(X).
+\]
+If $X$ consists of extreme points of $K$ and some direction illuminates two points of $X$, there is a constant
+$\delta(K,X)>0$, independent of $\mu$, such that
+\[
+ V_\mu(X)\ge m(X)+\delta(K,X)\qquad\text{for every such }\mu.
+\]
+If no direction illuminates two points of $X$, then $V_\mu(X)=m(X)=\#X$.
+\end{theorem}
+
+We first prove both inequalities for finite sets, in the form $\#(F+X)\ge(m(X)+\delta)\#F$ for every finite $F\subset\intr K$, and then pass to
+arbitrary measures (Sections~\ref{sec:pass}--\ref{sec:gap}). For product measures the gap survives in products of convex bodies, under hypotheses on random matchings
+and on the densities (Section~\ref{sec:gapproducts}).
+
+\subsection*{Deleting points in products}
+In a product of convex bodies three points can share a light although no three do in the factors. We ask when one can delete
+points from a target set, without lowering the number of lights that it needs, until no light serves three of the remaining points. Call a
+finite set of boundary points \emph{lit} if one light serves all of its points. For a finite set $S$ of boundary points
+of a convex body and $s\in S$ write $J(s)$ for the collection of all
+inclusion-maximal lit subsets of $S$ containing $s$. Call the family
+of these collections \emph{laminar} if any two are disjoint or one
+contains the other. A finite set $Y$ of boundary points admits a \emph{reduction} if there is
+$R\subseteq Y$ with $m(R)=m(Y)$ and no lit triple in $R$. The \emph{compatibility graph} of a target set joins two of its points when some light serves both. Such points are called \emph{compatible}.
+
+\begin{theorem}\label{N-class}
+For a fixed finite set $S$ of boundary points of a convex body the following are equivalent.
+\begin{enumerate}
+\item The collections $J(s)$ are laminar.
+\item For every convex body and every finite set $X$ of its boundary points with no lit triple,
+every $Y\subseteq X\times S$ admits a reduction in the product body.
+\item The same test holds for a single fixed six-point $X$ described
+in Section~\ref{N-examples}, consisting of extreme points with no lit triple.
+\end{enumerate}
+One may instead use a fixed eight-point $X$ whose compatibility
+graph has no triangle. If $S$ has no lit triple, the criterion is
+that its compatibility graph is a disjoint union of stars and isolated
+vertices.
+\end{theorem}
+
+A set that admits a reduction inherits the bound of Theorem~\ref{measure}. In the next statement $\conv Y$ is the convex hull, and
+the measure may be any probability measure on the interior of the whole product, also with dependent coordinates.
+
+\begin{theorem}\label{N-comparison}
+Let $Y$ be a finite set of boundary points of a convex body $B$, and let $\mu$ be a Borel probability measure with $\mu(\intr B)=1$. Consider the comparison
+\begin{equation}\label{N-comp}
+ V_\mu(Y)\ge m(Y),\qquad
+ V_\mu(Y)\ge m(Y)+\delta_Y
+ \quad\text{if two vertices of $\conv Y$ are compatible},
+\end{equation}
+where $\delta_Y>0$ may depend on the body and $Y$ but is independent
+of $\mu$. It holds whenever $Y$ admits a reduction. In particular it holds in the product body for every $Y\subseteq X\times S$ if
+$X$ and $S$ are finite sets of boundary points of convex bodies, $X$ has no lit triple, and the collections $J(s)$, $s\in S$, are laminar. If $X$ has no lit triple and
+the compatibility graph of $S$ is the four-vertex path, it also holds in the product body for every
+$Y\subseteq X\times S$ with $m(Y)\le4$ or $\#Y\le8$.
+\end{theorem}
+
+Deletion can fail already for seven points of such a product with a four-vertex path (Theorem~\ref{N-sharp}), so the last part goes beyond reductions. It
+rests on an increment for $V_\mu$ (Theorem~\ref{N-inc}). These results are proved in Section~\ref{sec:deletion}. We
+make no general claim for products.
+
+\subsection*{Earlier work}
+Schejter \cite[Theorem 1]{S} proves the bound of Corollary~\ref{extra}
+up to $2^d+1$ points. Lemma 3 there shows that the union of three translates of $K$
+has more than twice the volume of $K$ if their centers are affinely independent
+and no translate of the three centers lies in the interior of $K$.
+We use Schejter's pairing viewpoint, and this comparison of volumes motivated our count of unlit points.
+The last step in the proof of Theorem~\ref{antipodal}
+uses the independent-corner construction in the proof of Theorem 6 there. We give the details, including the case
+where a retained corner has no retained neighbor. Badalov \cite[Section 4]{B}
+uses a graph of pairs of vertices with a common light for three-dimensional
+polytopes with nine vertices. Tolmachev \cite{T} studies a different question, the
+number of pairs of opposite lights for centrally symmetric bodies near the cube.
+
+Two further papers of ours treat related questions. In \cite{PB} we prove $m(X)\le V(X)$ for every finite set of points of a product of ellipsoids. In
+\cite{PH} we study random matchings of at most eight points without an illuminated triple in which each pair is matched with probability equal to the
+common mass of the two translates of $\mu$. For one such matching the expected number of matched pairs and unmatched points that meet $Y$ is at most $V_\mu(Y)$, for all subsets $Y$ at
+once. The same is proved there for any number of points with at most one pair $x,y$ such that $2(x-y)\in\intr K-\intr K$.
+Section~\ref{sec:gapproducts} uses such matchings.
+
+During the preparation and submission of this manuscript, we learned that Elias Badalov \cite{B} and Senlin Wu \cite{W} had also proved the three-dimensional case of Theorem~\ref{antipodal}. Our theorem holds in every dimension from three on, and this paper also proves the illumination conjecture for all polytopes in which no direction illuminates three vertices. Badalov treats three-dimensional bodies with seven pairwise antipodal points. Wu proves the upper bound of seven directions in dimension three already for five pairwise antipodal points, which goes farther than our theorem in that dimension. Our proof does not use their theorems. Its last step uses the construction of Schejter mentioned above, which extends a cap argument of Wu \cite[Proposition 7.1]{W}.
+
+\section{Counting images of unlit points}\label{sec:count}
+
+Call two boundary points compatible if they admit a common light.
+The set $C_x$ of vectors illuminating $x$ is an open convex cone,
+the union of the positive dilates of $\intr K-x$. Two points $x_i,x_j$
+are compatible exactly when $x_j-x_i\in\intr K-\intr K$, since we may
+shorten both steps to the same length. This is also the criterion
+that the interiors of $K+x_i,K+x_j$ intersect. In the other case
+the points are antipodal in $K$, meaning that some nonconstant
+linear functional attains its maximum and minimum on $K$ at them.
+Indeed separating the open translates forces their displacement to
+span the entire width in a separating direction. The converse follows
+using the same functional.
+
+Suppose throughout Sections~\ref{sec:count}--\ref{sec:lights} that $X=\{x_1,\ldots,x_n\}$ has no
+jointly illuminated triple. We identify subsets of indices with the
+corresponding targets when taking sums or volumes. For $t\in\intr K$
+define two partial maps on the indices. Write $L(i)=j$ if $j\ne i$
+and $t-x_i$ illuminates $x_j$. Write $D(i)=j$ if $j\ne i$ and
+\[
+ t+x_j-x_i\in\intr K.
+\]
+The first is single valued because $t-x_i$ already illuminates $x_i$,
+and $D$ is a restriction of $L$. All tests are measurable. We use
+arrows for these maps, with the map specified when needed.
+
+There are no directed triangles in $D$. Indeed, for the cycle
+$i\to j\to k\to i$ put $b=(x_i+x_j+x_k)/3$. Then
+\[
+ t+x_i-b=\tfrac23(t+x_i-x_k)+\tfrac13(t+x_k-x_j)
+\]
+would be interior, as would its cyclic counterparts. This gives
+a common light. Moreover any reciprocal pair in $D$ must be
+\emph{short}, meaning $2(x_j-x_i)\in\intr K-\intr K$.
+The short pairs form a matching. If $2(x_j-x_i)=p'-p$ and
+$2(x_k-x_i)=q'-q$ with all four points interior, translating $x_i$
+to $(p+q)/2$ also sends $x_j,x_k$ to interior points.
+
+For an index set $A$ write $e(A)$ for the number of $D$-arrows
+with both ends in $A$. Use uniform volume on $K$ for the expectation
+in $t$. Each ordered arrow $i\to j$ in $D$ has probability
+$\vol((K+x_i)\cap(K+x_j))/\vol K$. Hence
+\begin{equation}\label{pair}
+ 2V(Q)\ge 2\#Q-\E_t e(Q)
+\end{equation}
+by the first two terms of inclusion-exclusion, for any fixed $Q$.
+
+Let $R$ be the complement of $Q$ and put $U=R\setminus L(Q)$,
+ignoring undefined images. Thus $U$ is the set missed by the
+directions $t-x_i$ for $i\in Q$. For every $a\in U$ count the image
+$y=t+x_a$. Such an image lies outside $\intr K+Q$, by the test for
+$D$. If two counted images agree,
+\[
+ t+x_a=t'+x_b,\qquad a\in U(t),\quad b\in U(t'),
+\]
+then $a,b$ both belong to $U(t)$ and to $U(t')$. Indeed, if
+$t-x_i$ illuminated $x_b$ for $i\in Q$, so would
+$t'-x_i=t-x_i+x_a-x_b$. To see this, combine the interior point
+$x_b+s(t-x_i)$ with $x_a$ in proportions $1:s$. Now interchange
+the two representations.
+
+Consequently, if $h_a$ is the indegree of $a$ in $D$ restricted to
+$U(t)$, the multiplicity of the counted image is at most $1+h_a$.
+Every other representation requires $t'=t+x_a-x_b\in\intr K$
+and hence $D(b)=a$. Integrate on each domain of the translation
+$t\mapsto t+x_a$, dividing by the actual image multiplicity.
+The boundaries of the finitely many translates are null. We get
+\begin{equation}\label{unlit}
+ 2(V(X)-V(Q))\ge \E_t\sum_{a\in U}\frac{2}{1+h_a}
+ \ge \E_t(2\#U-e(U)),
+\end{equation}
+since $2/(1+h)\ge 2-h$ for integers $h\ge0$.
+In particular the first inequality is strict if a positive-volume
+part of $(K+X)\setminus(K+Q)$ receives no counted image.
+
+For $n=2m+1$, partition the indices into $m$ pairs and a singleton
+$z$, extending the short matching, so that $z$ belongs to no short pair. Choose one index from each pair
+for $Q$. Then $\#U\ge1$, and \eqref{pair} and \eqref{unlit} give
+\begin{equation}\label{gain}
+ 2V(X)-n\ge\E_t F,\qquad
+ F=(\#U-1-e(Q))+(\#U-e(U)).
+\end{equation}
+Both brackets are nonnegative integers. Each $D$-arrow within $Q$
+uses up one of the $m$ opportunities to illuminate a point of $R$.
+The second bracket counts the vertices of $U$ without an outgoing
+$D$-arrow into $U$. It is positive if $D$ restricted to $U$ is acyclic.
+The next lemma allows for longer cycles.
+
+
+\section{Averaging over the pairs}\label{sec:average}
+\begin{lemma}\label{comb}
+Fix $t$ and the partition above, and let $F$ be as in \eqref{gain}. Choose $Q$ independently and
+uniformly within each pair. Then $\E_Q F\ge1$. The inequality is
+strict if $L(i)$ is undefined for some paired index $i$.
+\end{lemma}
+
+\begin{proof}
+For a vertex $v$ let $B_v$ count the $L$-arrows from $Q$ to $v$.
+On $R$ define
+\[
+ g_v=(B_v-1)_+ + \ind_{\{B_v=0\}}\ind_{\{D(v)\notin U\}},
+\]
+where an undefined value counts as outside $U$. Put $g_v=0$ on $Q$.
+Then $F$ is the sum of the $g_v$ and the following additional
+contributions, each of value one, from $v\in Q$:
+\begin{itemize}
+\item $L(v)$ is undefined, or
+\item $L(v)\in Q$ but $D(v)$ is undefined.
+\end{itemize}
+Indeed the first bracket in \eqref{gain} is $m-e(Q)$ minus the
+number of distinct destinations in $R$ from $Q$ under $L$.
+The second bracket counts the indicator terms.
+
+If $F$ never vanishes, the bound follows by integrality. In this
+case, if $L(i)$ is undefined for a paired $i$, we can choose a
+$Q$ containing $i$ and meeting every directed cycle of $D$.
+Reciprocal pairs are automatically met. Longer cycles are disjoint
+and each has length at least four. Any $s\ge1$ of them together use
+at least $4s$ vertices, of which at most three are unavailable
+because of $z$ and the pair of $i$. They therefore meet at least
+$\lceil(4s-3)/2\rceil\ge s$ available pairs. By Hall's marriage
+theorem we can select a vertex of each such cycle in a distinct
+available pair. Complete the choice arbitrarily. The nonempty
+set $U$ is acyclic, so $F\ge2$ including the contribution at $i$.
+This proves strictness in this case.
+
+Now suppose some choice gives $F=0$. Fix one such choice for
+structural information only. For it, every member of $U$ sends a
+$D$-arrow into $U$. There is a directed cycle $C$ in $U$ of length
+at least four, since the partition separates reciprocal pairs and
+$D$ has no directed triangles.
+
+Set aside all pairs whose members send $L$-arrows to each other.
+Neither member of such a pair can ever belong to $U$. Let $P$ be
+the set of vertices in the $p$ remaining pairs. At least three
+of these pairs meet $C$, since at most one member of each lies in
+$U$, and $z$ accounts for at most one further vertex.
+For $v\in P\cup\{z\}$ let $d_v$ count its $L$-predecessors in $P$.
+The vertex $z$ is never selected. For $v\in P$ let $a_v,b_v$
+be the indicators that its mate sends an $L$-arrow to $v$ and
+that $v$ sends one to its mate, respectively. Thus $a_v+b_v\le1$.
+Let $H$ count the $L$-arrows from $P$ to the pairs set aside and
+$J$ the vertices in $P$ with undefined $L$.
+Counting arrows gives
+\begin{equation}\label{sum}
+ \sum_{v\in P}(2-d_v-a_v+b_v)=2p+d_z+H+J .
+\end{equation}
+
+We bound $8\E_Q F$ from below in units corresponding to probability
+$1/8$. For $v\in P$ compare $8\E_Q g_v$ with the summand
+$2-d_v-a_v+b_v$ in \eqref{sum}. The expectation is still over the original independent
+choices. The fixed choice with $F=0$ enters only through the structure described above.
+\begin{enumerate}
+\item If $a_v=1$ the summand is $1-d_v\le0$.
+\item If $d_v=0$, then $v\in U$ whenever $v\in R$.
+If $D(v)$ is undefined, its mate, or in a pair set aside, this
+gives four units, enough even for $b_v=1$. If $D(v)$ belongs to
+another pair in $P$, the event $v\in R$, $D(v)\in Q$ gives two units
+and $b_v=0$. Allow a loss of two units if $D(v)=z$.
+\item If $d_v=1$ and $a_v=0$, write $u$ for the unique predecessor
+in $P$. When $u,v\in R$, an event of probability $1/4$, we have
+$v\in U$. This gives two units if $D(v)$ is undefined, its mate,
+or in a pair set aside. For $D(v)\in P$ different from its mate
+and from $u$, the conditional probability that $D(v)\in Q$ is at
+least $1/2$, giving the one unit required. Allow a loss of one unit
+if $D(v)=z$. Finally if $D(v)=u$, then $D(u)$ must be undefined,
+since $L(u)=v$ and $u,v$ are in different pairs. The additional
+contribution at $u$ when both lie in $Q$ supplies two units, of
+which we use one. Here $L(u)=v$ is defined and lies in $P$, so this
+contribution is separate from those of $H$ and $J$ below. Different $v$ here use distinct $u$.
+\item For $d_v\ge2$ and $a_v=0$ the only positive summand occurs
+at $d_v=2$, $b_v=1$. If the two predecessors are in distinct
+pairs, both lie in $Q$ with $v\in R$ with probability $1/8$.
+This gives one unit from $(B_v-1)_+$. Otherwise allow a loss of
+one unit and call $v$ exceptional.
+\end{enumerate}
+
+If there are $N$ exceptional vertices then $2N\le p-3$. Indeed
+each uses a pair with one internal $L$-arrow and another pair with
+both $L$-arrows into $v$. These $2N$ pairs are distinct, since the
+two roles are disjoint and each role determines $v$. None meets
+$C$. The vertex $v$ itself cannot be on $C$, since it points to
+its mate under $L$ and the two cannot both be on $C$. If its mate
+were on $C$, then $v$ would be selected in the zero choice and its
+mate would be hit. A member of the second pair on $C$ would force
+$v$ onto $C$.
+
+The losses from arrows to $z$ are covered by $d_z+8\E_Q g_z$.
+For $d_z=0$ there is no loss. If $d_z=1$ and $D(u)=z$ for the sole
+predecessor $u\in P$, then $D(z)\ne u$ by the separation of
+reciprocal pairs. When $u\in R$, $z\in U$ and its $D$-destination
+is outside $U$ with conditional probability at least $1/2$, giving
+at least two units. If $d_z=2$ and the predecessors are paired
+together then $z$ is always hit and the allowances at arrows to $z$
+are unnecessary. If they belong to different pairs, the probability
+that both are selected is $1/4$, giving two units from duplication.
+For $d_z\ge3$ we have
+$8\E_Q g_z\ge8\E_Q(B_z-1)=4d_z-8\ge d_z$.
+The losses are at most $2d_z$.
+
+Each of the $J$ undefined values in $P$ gives a further four units
+by selection. Each of the $H$ arrows gives a further two units
+when its source is selected and its destination is in $R$. That
+destination already receives its mate's arrow, so all such additional
+hits count separately. Thus
+\[
+ 8\E_Q F\ge 2p+3H+5J-N .
+\]
+For $p\ge4$ this is at least eight by $2N\le p-3$ and integrality.
+For $p=3$ the zero choice has $\#U=4$ and $e(Q)=3$.
+A selected label outside $P$ can send an $L$-arrow only to its mate, which lies outside $Q$.
+The three selected members of $P$ must all send $D$-arrows into $Q$.
+They cannot all send among themselves since this would give a
+directed cycle of length two or three in $Q$. Thus $H\ge1$.
+These estimates are strict whenever $J\ge1$, completing the proof.
+\end{proof}
+
+
+\section{Strictness on odd sets}\label{sec:odd}
+\begin{lemma}\label{odd}
+If $\#X=n=2m+1$, then $V(X)\ge m+1$. If $n\ge3$ and all members
+of $X$ are extreme points of $K$, then $V(X)>m+1$.
+\end{lemma}
+\begin{proof}
+Average \eqref{gain} over $Q$ and apply Lemma~\ref{comb}.
+Suppose there is equality, $n\ge3$, and all targets are extreme.
+Fix the pairing and $z$ as before. Then $\E_Q F=1$ for almost every
+$t$, and \eqref{unlit} must be sharp for every choice of $Q$, since
+all these choices have positive probability. By Lemma~\ref{comb},
+for almost every $t$ each paired $i$ has a second lit label $L(i)$.
+
+We claim that $x_z$ is compatible with every paired target. Fix
+a paired $i$, with mate $i'$. Choose a linear functional $\ell$
+strictly maximized at $x_i$ among the targets and taking distinct
+values on them. This is possible by separating $x_i$ from the convex
+hull of the remaining finite set and perturbing. The point $x_i$ need not be exposed in $K$. Restrict $t$ to
+the open part of $\intr K$ where $\ell(t)-\min_K\ell$ is less than
+the smallest positive gap between the target values. This set has
+positive volume. Every $D$-arrow strictly increases the target
+value of $\ell$. In particular $D(i)$ is undefined and $D$ is
+acyclic. For almost every such $t$ the second bracket of
+\eqref{gain} is at least one for every choice of $Q$, so its first
+bracket vanishes for every choice.
+
+Write $v=L(i)$. If $v$ were in another pair, selecting $i,v$ together
+would give an additional contribution in the proof of
+Lemma~\ref{comb}, contrary to the vanishing first bracket.
+Thus $v\in\{i',z\}$. For almost every such $t$ some $j$, which may depend on $t$,
+must satisfy $D(j)=v$. Otherwise $y=t+x_v$ lies in no other translate,
+apart from null boundaries, and it is omitted by the count in
+\eqref{unlit} for any $Q$ containing $i$. Indeed $v$ is then outside
+$Q$ but lit, and any other interior representation requires an
+incoming arrow. If the omission occurred on a positive-volume set,
+we could fix $v$ on a positive-volume subset and translate it by
+$x_v$, contradicting sharpness.
+
+If $j$ belonged to any other pair we could select $i,j$ together.
+Both $L$-arrows would then hit $v\in R$, a duplication in the
+first bracket. Hence $j=z$ when $v=i'$, and $j=i'$ when $v=z$.
+Either way $x_z$ is compatible with $x_{i'}$. Varying $i$
+proves the claim.
+
+Now fix a paired $i$. In $\intr K$ let
+$O_j=\{t:t-x_i\in C_{x_j}\}$ for $j\ne i$.
+The open set $O_z$ is nonempty. Its relative closure is disjoint
+from that of every other $O_j$. Otherwise $t-x_i$ at a common
+closure point would illuminate $x_i$ and belong to the closures
+of both other cones. Adding a sufficiently small positive multiple
+of a common light for $x_j,x_z$ gives a light for three targets.
+Here an open convex cone contains the sum of an interior vector and
+a vector of its closure, as follows by translating a small open ball
+and approximating the latter vector.
+
+The finitely many relative closures cover $\intr K$, since almost
+every $t$ is in their union. By connectedness all $O_j$ other than
+$O_z$ are empty. This holds for every paired $i$, so the $2m$
+targets other than $x_z$ are mutually incompatible. Their translates
+alone have volume ratio $2m\ge m+1$. Moreover $2x_z$ lies outside
+all their closed translates by extremality. Its neighborhood in
+$x_z+K$ contributes positive additional volume, a contradiction.
+\end{proof}
+
+\section{From odd sets to the light count}\label{sec:lights}
+
+Consider the compatibility graph $G$ on $X$. Under the triple
+hypothesis, $m(X)=n-\nu(G)$ where $\nu$ is the largest matching
+size. Indeed a matching saves one light per edge, and assigning
+each target to one of the lights serving it gives disjoint pairs
+for every saving.
+
+We recall the Tutte--Berge formula. Write $o(G-S)$ for the number
+of odd components after deletion of $S$. Then
+\[
+ n-2\nu(G)=\max_S \big(o(G-S)-\#S\big).
+\]
+For completeness, any matching leaves at least the indicated
+number uncovered. To prove attainability, induct on the number
+of vertices, starting with the empty graph. Choose a maximizing
+$S$ of largest size. There are no even components of $G-S$, since
+moving any vertex of one into $S$ produces at least one odd component
+in its place. In each odd component $B$, every nonempty
+$A\subseteq B$ has $o(B-A)\le\#A-1$. Indeed moving $A$ to $S$
+strictly decreases the expression, and parity gives the bound.
+Now delete any one vertex $b$ from $B$. Taking $A$ to be $b$ together with an arbitrary further set $T$
+gives $o((B\setminus\{b\})-T)\le\#T$, so $B$ without $b$ has a perfect matching by
+induction. Every subset $W$ of $S$ is adjacent to at least $\#W$
+distinct components, since otherwise returning $W$ to $G-S$
+would increase the expression. Hall's theorem matches $S$ into
+distinct components. Use one such edge for each member of $S$
+and the indicated matchings inside components, leaving one arbitrary vertex uncovered in every component
+that Hall's matching does not use. This attains the formula.
+
+Let $S$ be as in this proof. Translates from different components
+have disjoint interiors. Apply Lemma~\ref{odd} within each component,
+discarding the translates of $S$. This gives
+\[
+ V(X)\ge\frac{n-\#S+o(G-S)}2=n-\nu(G)=m(X).
+\]
+If all targets are extreme, every discarded translate has positive
+exclusive volume near twice its target. Thus equality requires $S$
+empty and every component a singleton by Lemma~\ref{odd}.
+Conversely pairwise incompatible points give equality immediately.
+
+\section{The equality case for the body}\label{sec:body}
+
+We prove Theorem~\ref{isolated} before finishing the argument.
+Let $v$ be the specified vertex and $Y$ the vertex set of $P$.
+For a facet $A$ missing $v$, let a linear functional $a$ expose it
+with maximum $M$ and minimum $m$ on $P$.
+Every point of $v+\operatorname{relint} A$ is interior to $2P$.
+A supporting functional there would have to maximize on $P$ at
+both $v$ and a relative interior point of $A$, which is impossible.
+
+Approach such a point from outside $P+v$ within $2P$. Closedness,
+finiteness and $P+Y=2P$ place it in some $P+x$ with $x\in Y$,
+$x\ne v$. The interiors of $P+v,P+x$ are disjoint. A separating
+hyperplane must be the facet plane of $v+A$, so
+\[
+ M+a(v)=m+a(x).
+\]
+This forces $a(v)=m$ and $a(x)=M$. The finitely many translates
+of the minimizing face thus cover $v+\operatorname{relint} A$,
+so that face is itself a facet, containing $v$.
+
+Induct on dimension, starting with a segment. Every face through
+$v$ inherits vertex generation by restricting a midpoint representation
+to the face, as in \cite[Lemma 2.2]{V}. It inherits antipodality
+of $v$ to every other vertex by restricting the separating functionals.
+Hence every proper positive-dimensional face through $v$ is a
+parallelotope. We show that $v$ is simple, that is, that it lies on exactly $d$ edges. This is automatic in
+dimension two. In higher dimensions cut the edges from $v$ near
+$v$ by a hyperplane to form the vertex figure $B$. Its facets are
+simplices since they are vertex figures of the facets through $v$.
+
+Take an edge $ve$ and a facet containing $e$ but missing $v$, which
+exists since the facets through $e$ intersect only at $e$. Use the
+functional above, now affinely normalized to $a(e)=1$, $a(v)=0$.
+The opposite facet cuts out a simplex facet of $B$ at $a=0$.
+Write $b_e$ for the intersection of $ve$ with $B$. Each neighbor
+$b_f$ of $b_e$ comes from an edge $vf$ spanning a parallelogram
+face with $ve$. Thus $e+f-v\in P$ and $a(f)=0$.
+All neighbors of $b_e$ lie on the simplex facet. Consequently
+$b_e$ uniquely maximizes $a$ on $B$ by the edge description of its
+tangent cone. Any other vertex of positive value would admit a
+strictly increasing edge path to $b_e$, impossible since the last
+step would start at value zero. Thus $B$ is a pyramid over a simplex,
+hence a simplex.
+
+The $d$ incident facets at $v$ now give independent coordinate
+lower bounds. Each remaining facet is parallel to one of these by
+the opposite facet argument, and boundedness requires an upper bound
+on each coordinate. This proves Theorem~\ref{isolated}.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The inclusion $K+X\subseteq 2K$ gives the upper bound for $V(X)$.
+If $m(X)=2^d$, equality of volumes and compactness imply $K+X=2K$.
+For every extreme point $v$ of $K$, writing $2v=x+y$ with $x\in X$
+and $y\in K$ forces $v=x=y$. Thus $K$ is a polytope and its
+vertex set $Y$ is contained in $X$. For the latter implication one can
+also note that $K$ and $\conv X$ have the same support function.
+Illuminating $Y$ suffices for the boundary, so $m(Y)=2^d$ and
+$V(Y)=2^d$. Hence $K+Y=2K$, and equality for extreme targets gives
+pairwise incompatibility in $Y$. Theorem~\ref{isolated} yields a
+parallelotope. Conversely its $2^d$ vertices are pairwise antipodal
+and one direction per vertex suffices for the whole body.
+\end{proof}
+
+
+\section{An increment for unions of translates}\label{sec:increment}
+
+Sections~\ref{sec:increment}--\ref{sec:finish} and~\ref{sec:simplex} are independent of Theorem~\ref{main},
+and the letters $X$, $Q$ and $U$ now get new meanings.
+From here on we write $|E|$ for the volume $\vol E$, and $A+B$ for Minkowski addition. The number of elements of a set is still $\#$. A zero
+vector lights no boundary point. For compact $X\subset\partial K$,
+a finite set $Q\subset\R^d$ and $t\in\R^d$, let $U(t)$ be the set
+of $x\in X$ that none of the vectors $t-q$, $q\in Q$, illuminates.
+\begin{lemma}\label{increment}
+For every compact $T\subset\R^d$,
+\[
+ |(X+T)\setminus(Q+K)|\ \ge\ |\{t\in T:U(t)\ne\varnothing\}|.
+\]
+\end{lemma}
+\begin{proof}
+Let $A(x)$ be the nonempty compact set of unit outward normals
+of supporting hyperplanes at $x$. A vector $v$ fails to illuminate
+$x$ precisely if some $a\in A(x)$ has $a\cdot v\ge0$, by separation
+of the ray from the open interior. The graph of $A$ is closed.
+By compactness of the unit sphere the unlit relation is closed, and
+its projection $E=\{t\in T:U(t)\ne\varnothing\}$ is compact.
+
+First let $X$ be finite and fix any ordering. Send $t\in E$ to
+$y=t+x$ for the first $x\in U(t)$. For each $q$ some $a\in A(x)$
+has $a\cdot(t-q)\ge0$, so $y-q$ is outside $\intr K$.
+If $t+x=t'+x'$ for two selected points then for every such witness
+\[
+ a\cdot(t'-q)=a\cdot(t-q)+a\cdot(x-x')\ge a\cdot(t-q).
+\]
+Thus $x$ is eligible at $t'$ as well, and conversely. Priority
+gives $x=x'$ and $t=t'$. This injection is a translation on each
+piece of a finite Borel partition. The boundaries of the finitely many
+translates of $K$ have measure zero, proving the estimate.
+
+For general nonempty $X$, choose $\varepsilon>0$ and a finite list
+$x_i\in X$ such that each $A(x)$ is within Hausdorff distance
+$\varepsilon/(1+M)$ of some $A(x_i)$, where
+$M=\max(\{0\}\cup\{|t-q|:t\in T,q\in Q\})$ and vector bars denote
+Euclidean length. Such a list exists by recording which sets in a
+finite cover of the sphere by sets of sufficiently small diameter meet
+each normal set. For $t\in E$ take the first $x_i$ for which every
+$q$ has a witness in $A(x_i)$ with $a\cdot(t-q)\ge-\varepsilon$.
+The list guarantees existence. The tests are closed and the same
+inequality as above proves injectivity. Choose an inscribed ball of
+radius $r>0$ about $c$ in $K$. For $0<2\varepsilon<r$, the images
+avoid
+\[
+ Q+\big(c+(1-2\varepsilon/r)(K-c)\big),
+\]
+since in each witnessing normal direction the support of the shrunken
+body is at least $2\varepsilon$ below that of $K$ while
+$a\cdot(t+x_i-q)\ge h_K(a)-\varepsilon$, with $h_K$ the support
+function. Letting $\varepsilon$ decrease to zero proves the claim
+by continuity of volume and the same null boundary observation.
+Empty sets cause no difficulty.
+\end{proof}
+
+\section{Caps and the resulting face counts}\label{sec:caps}
+Throughout Sections~\ref{sec:caps}--\ref{sec:finish} assume that $N=2^d$, that $K$ is as in
+Theorem~\ref{antipodal}, that $Q\subset K$ is the given set of $N-1$ points pairwise antipodal in $K$,
+and that $\I(K)\ge N$. We call the points of $Q$ marked points, or marks.
+With $X=\partial K$ the set $U(t)$ is always nonempty. By
+Lemma~\ref{increment},
+\begin{equation}\label{inc}
+ |(K+T)\setminus(Q+K)|\ge |T|\qquad(T\subset K\text{ compact}).
+\end{equation}
+The $K+q$ have disjoint interiors by the parallel supports, so
+$|2K\setminus(Q+K)|=|K|$.
+
+Fix a nonzero functional $u$ and put $h=\max_K u$,
+$C(s)=\{z\in K:u(z)>h-s\}$. Take $T=K\setminus C(s)$ in
+\eqref{inc}. The cap $2C(s/2)$ is disjoint from $K+T$, so its part
+outside $Q+K$ has volume at most $|C(s)|$. Counting the rest gives
+\begin{equation}\label{cap}
+ N |C(s/2)|\le |C(s)|+\sum_{q\in Q}|C(s-h+u(q))|\qquad(s>0).
+\end{equation}
+
+\begin{lemma}\label{poly}
+Under the assumptions of this section, $K$ is a polytope.
+\end{lemma}
+\begin{proof}
+Suppose $h>\max_Q u$ and take $s=h-\max_Q u$. Every cap in
+the sum is empty. For each maximizer $z$ the half-size copy of $C(s)$
+about $z$ lies in $C(s/2)$. By \eqref{cap} these sets have equal
+volume, so their closures agree by convexity. Two different centers
+would make the same bounded nonempty set invariant under a nonzero
+translation. Hence $z$ is unique.
+
+Every point at positive depth $h-u(x)<s/2$ can be doubled away
+from $z$ until its depth belongs to $[s/2,s]$, staying in $K$ by
+the closed cap equality. Thus $K$ is the convex hull of $z$ and the
+compact set at depth at least $s/2$. This strict gap makes $z$ the
+unique maximizer for every nearby functional as well.
+
+The polytope $P=\conv Q$ is full dimensional. Indeed the translates
+$P+q$ have disjoint relative interiors and lie in $2P$, giving
+$N-1\le 2^{\dim P}$. For each $z$ obtained above, the cone
+$\{w:w(z)>\max_Q w\}$ is convex and open. On it the maximizer on
+$K$ is locally constant by the preceding argument, so equals $z$
+throughout. Since $z$ violates some facet inequality of $P$, it is
+the unique maximizer for one of finitely many facet normals.
+Consequently only finitely many $z$ occur. Comparing support functions
+now gives $K$ as the convex hull of these points and $Q$.
+\end{proof}
+
+Replace each $q$ by a vertex of its smallest face in $K$. This
+preserves every supporting plane through the original point and
+therefore all pairwise antipodal relations and distinctness. We
+continue to write $Q$ for the new set and call its elements marked.
+The argument for \eqref{cap} applies to the new $Q$.
+
+\begin{lemma}\label{counts}
+Every $j$-face $F$ containing an unmarked vertex has $2^j-1$ marks,
+including $F=K$.
+\end{lemma}
+\begin{proof}
+For a proper face take $u$ exposing $F$. As $s\downarrow0$,
+$|C(s/2)|/|C(s)|\to 2^{j-d}$. Indeed triangulate the polytope
+compatibly with its faces. A full simplex meeting $F$ in an $\ell$-face
+contributes a positive constant times $s^{d-\ell}$ to leading order.
+In barycentric coordinates scale the $d-\ell$ weights off that face
+by $s$. The new weights range over a bounded simplex given by the
+depth inequality, and the remaining simplex factor tends uniformly
+to its full $\ell$-volume in barycentric coordinates. Some full
+simplices meet $F$ in dimension $j$ and those missing $F$ do not
+contribute for small $s$. Dividing \eqref{cap} by $|C(s)|$ gives
+$\#(F\cap Q)\ge2^j-1$.
+The translates $F+q$, $q\in F\cap Q$, have disjoint relative
+interiors in $2F$, by restricting the separating functionals.
+If there are $2^j$ such translates they fill $2F$ by equal volume
+and closedness. Each vertex $x$ of $F$ then has $2x=q+z$ for some
+mark $q$ and $z\in F$, forcing $x=q$. This proves the claim for
+proper faces, and the count for $K$ is given.
+\end{proof}
+
+\section{Coordinates at an unmarked vertex}\label{sec:coords}
+
+Choose an unmarked vertex $x$, which exists since otherwise one
+light per vertex suffices. For each marked vertex $q$, let $F(q)$
+be the smallest face containing $x$ and $q$.
+\begin{lemma}\label{simple}
+The vertex $x$ is simple, that is, it lies on exactly $d$ edges. Each positive-dimensional face through $x$
+is $F(q)$ for exactly one mark $q$.
+\end{lemma}
+\begin{proof}
+Induct on the dimension $k$ of a face $F$ through $x$. The assertion
+for edges follows from Lemma~\ref{counts}. If $k\ge2$, the proper
+positive-dimensional subfaces through $x$ already account for one
+distinct mark each. They correspond to the nonempty proper faces of
+the vertex figure of $F$ at $x$, of dimension $k-1$.
+
+An $m$-polytope has at least $\binom{m+1}{r+1}$ faces of dimension
+$r$, $0\le r\le m$. For $r<m$ count those in a facet and, separately,
+those containing a vertex outside the facet. Induction in the facet
+and the vertex figure gives $\binom m{r+1}+\binom m r$, counting the
+vertex itself when $r=0$. For $m\ge2$ a nonsimplex has both an extra
+vertex and an extra edge over the simplex counts, the latter by the
+minimum degree $m$. A one-dimensional polytope is a simplex.
+Thus the vertex figure in question has at least $2^k-2$ nonempty
+proper faces, and at least $2^k$ if it is not a simplex. With
+$2^k-1$ marks available it must be a simplex, leaving precisely one
+mark with $F(q)=F$. Taking $F=K$ also proves simplicity.
+\end{proof}
+
+Use affine coordinates with $x=0$ and the neighbors of $x$ at the
+coordinate unit vectors $e_i$. This is possible by simplicity.
+The incident facets are on the coordinate planes and $K$ lies in
+the nonnegative orthant. For each nonempty $S\subseteq\{1,\ldots,d\}$
+there is one mark $q_S$ with positive coordinates precisely in $S$,
+by applying Lemma~\ref{simple} to the face obtained by setting the
+other coordinates to zero. In particular $q_{\{i\}}=e_i$.
+Set $M_i=\max_{z\in K} z_i$.
+
+\begin{lemma}\label{switch}
+If $M_i>1$, then every $q_S$ with $i\in S$ and $\#S\ge2$ has
+$i$-th coordinate $M_i$.
+\end{lemma}
+\begin{proof}
+Take $X$ to be the vertex set, $T=K$. Every $U(t)$ is nonempty
+because otherwise the vertices, hence the boundary, would be illuminated.
+Every ordering in the finite proof of Lemma~\ref{increment} therefore
+maps $K$ onto $2K\setminus(Q+K)$ up to null sets, by equality of
+the volumes. For two vertices $v,w$ put them first in the order and
+interchange them, leaving all others fixed. The two maps agree except
+on the set $E$ where both are unlit. By injectivity $E+v$ and $E+w$
+agree up to null sets. Boundedness forces $|E|=0$ if $v\ne w$,
+by iterating the translation. Hence almost every $t$ has a unique
+unlit vertex.
+
+For $t\in\intr K$ sufficiently near $e_i$, the origin is unlit
+exactly when $t_i\le1$. Indeed to light the origin one needs $t-q$
+strictly positive in every coordinate, and only $q=e_i$ can work
+there. Since $M_i>1$, the plane $t_i=1$ has a relatively open patch
+inside $\intr K$ arbitrarily close to $e_i$. To see this take an
+interior point on the plane by interpolation, then move toward $e_i$.
+
+At vertex $v$ a vector $t-q$ fails to illuminate precisely when
+$a\cdot(t-q)\ge0$ for some incident outward facet normal $a$.
+Choose a point in the patch off all the finitely many test planes
+which do not contain the patch. In a small ball about it, within the
+interior, all tests are constant on each open side. On the lower side
+the only unlit vertex is 0, and on the upper side a different vertex
+$y$ is unlit. For some $q$ its light reaches $y$ on the lower side
+and fails on the upper side. An incident facet normal at $y$ must
+therefore be a positive multiple of $e_i$. So $z_i=M_i$ defines a
+facet of $K$ containing $y$. The vertex $y$ is unmarked since
+$t-q$ lights $q$ for interior $t$.
+
+Both parallel facets $z_i=0$ and $z_i=M_i$ contain $2^{d-1}-1$
+marks by Lemma~\ref{counts}. Only one mark is left between them,
+and that is $e_i$.
+\end{proof}
+
+\begin{lemma}\label{corners}
+For $\#S\ge2$ one has $(q_S)_i=M_i$ for all $i\in S$.
+\end{lemma}
+\begin{proof}
+Induct on $\#S$. For $M_i>1$ use Lemma~\ref{switch}. Consider
+$i\in S$ with $M_i=1$, where the conclusion holds also for
+singletons. Put $R=S\setminus\{i\}$, assumed nonempty. Take a
+linear functional $w$ of positive range attaining its maximum at $q_S$
+and its minimum at $q_R$.
+
+We claim $\sum_{j\in R}w_j(q_S)_j\le0$, strictly if any coefficient
+in $R$ is nonzero. For $\#R=1$, compare $w(q_R)$ with $w(0)$.
+If $\#R\ge3$, dropping any $j$ from $R$ leaves every other entry
+unchanged by induction. Minimality against $q_{R\setminus\{j\}}$
+gives $w_j\le0$. For $\#R=2$, the only case requiring care is
+$R=\{j,k\}$ with $w_j>0$. By induction and comparison with $e_k$,
+\[
+ w_j M_j+w_k(M_k-1)\le0.
+\]
+Hence $M_k>1$ and $w_k<0$. The $k$-th coordinate of $q_S$ equals
+$M_k$ by Lemma~\ref{switch}, so the contribution from $R$ is at
+most $w_j M_j+w_kM_k\le w_k<0$. This proves the claim.
+
+Since $w(q_S)\ge0$ and $w(q_S)>w(q_R)$, the claim forces $w_i>0$.
+Comparison with $e_i$ gives $w_i\le w(q_S)\le w_i(q_S)_i$,
+proving the assertion.
+\end{proof}
+
+\section{Finishing the illumination}\label{sec:finish}
+
+Scale coordinate $i$ by $1/M_i$, and keep the name $K$. By Lemma~\ref{corners} the resulting
+body lies in the unit cube and contains 0 and all binary vertices with
+at least two ones. Thus the set $\mathcal M$ of missing cube corners is
+independent in the cube graph. If $\mathcal M$ is empty we have the cube.
+
+Suppose $\mathcal M$ is nonempty. We apply the cap construction in
+\cite[proof of Theorem 6, pp.~6--7]{S}, with a single chosen
+omission and without the extra lifting coordinate. Here are the
+details. Let $P$ be the convex hull of the retained cube corners,
+and write $L_v(z)=\sum_i|z_i-v_i|$ for $z$ in the cube.
+The following description of $P$ is credited in
+\cite[p.~7]{S} to Lee \cite{Lee} and also follows from \cite[Corollary 8]{AADK}:
+\[
+ P=[0,1]^d\cap\bigcap_{v\in\mathcal M}\{z:L_v(z)\ge1\}.
+\]
+Indeed $L_v$ is affine on the cube and the section $L_v=1$ is the
+simplex on the neighbors of $v$. Its vertices are retained, so it
+survives every other cut. Any new vertex would have to be a vertex
+of such a simplex. The cube center is interior to $P$ since $d\ge3$.
+
+Fix $b\in\mathcal M$. Use the inward cube diagonals at all corners except
+$b$, with components of magnitude one, making the following change.
+At each neighbor of $b$ reduce the magnitude in the coordinate in
+which it differs from $b$ to $\eta$, where
+\[
+ 0<\eta<\min\{1/2,\ \min_{z\in K}\|z-b\|_\infty\}.
+\]
+Such a choice exists by compactness. At every retained corner the
+assigned direction enters the cube and strictly increases every
+active $L_v$. Only one term decreases, at speed at most one, and at
+least two increase, one at speed one. These lights therefore illuminate
+the retained hull into its own interior. This includes a retained corner all of whose neighbors are missing.
+
+Every point in $K\setminus P$ has $L_v<1$ for exactly one $v\in\mathcal M$
+by the triangle inequality and independence. For $v\ne b$ use the
+unmodified diagonal at $v$. For $v=b$ use the direction at its
+neighbor along the largest deviation from $b$. In the latter case
+only this deviation decreases, from a value greater than $\eta$,
+at speed $\eta$. The time to reach $L_v=1$ is less than one in
+both cases since the rate is $d$ or $d-1-\eta$. At that time all
+deviations are positive, hence also less than one. No other cut can
+be active there. Indeed equality would require distinct missing
+corners at distance two, and equality in the triangle inequality
+forces agreement with them on every coordinate they share, of
+which there is at least one. A slightly longer step enters $\intr P$.
+We have used $N-1$ lights, contradicting $\I(K)\ge N$. Hence $\I(K)\le N-1$ unless $K$ is a parallelotope.
+At least $N-1$ lights are necessary, since no light serves two points of $Q$.
+A parallelotope needs one light for each of its $N$ pairwise antipodal vertices, and these suffice.
+This proves Theorem~\ref{antipodal}.
+
+\section{Arbitrary sets of $2^d+2$ boundary points}\label{sec:extra}
+
+\begin{proof}[Proof of Corollary~\ref{extra}]
+Put $N=2^d$. We may enlarge the set to $N+2$ points.
+If no triple shares a light, Theorem~\ref{main} applies. Otherwise
+illuminate a triple by one direction. If any two of the remaining
+$N-1$ points are compatible, the total required is at most
+$1+1+(N-3)=N-1$. Otherwise these $N-1$ points are pairwise
+antipodal in $K$. By Theorem~\ref{antipodal}, a body
+with that many pairwise antipodal points admits $N-1$ lights for
+its whole boundary unless it is a parallelotope.
+\end{proof}
+
+\section{A comparison for target sets on a simplex}\label{sec:simplex}
+
+The increment in Lemma~\ref{increment} gives a volume of at least
+$|K|$ when $T=K$ and $U(t)$ is never empty. Here is a case where one can sum disjoint contributions
+all the way to the illumination number. For a finite nonempty
+$X\subset K$, which may contain interior points, let $m_K(X)$ be the minimum number of nonzero
+vectors illuminating $X$, with every such vector serving every
+interior point.
+\begin{proposition}\label{simplex}
+Let $K$ be a simplex, and let $X\subset K$ be finite and nonempty. Then $m_K(X)|K|\le |K+X|$.
+\end{proposition}
+\begin{proof}
+Use barycentric coordinates, identifying $K$ with the probability
+vectors in $\R^{d+1}$, and use intrinsic volumes. Each light has
+coordinate sum zero and at least one negative coordinate. If this
+coordinate is $i$, the light reaches only points with $x_i>0$.
+Conversely the vector with entry $-d$ at $i$ and 1 elsewhere
+lights all such points. Thus $m=m_K(X)$ is the minimum number of
+indices meeting the support of every target.
+
+Order $X$. For $t\in\intr K\setminus X$ repeat the following $m$
+times. Take the first $x$ whose support avoids all indices already
+selected, output $t+x$, and select the first index maximizing
+$x_i-t_i$. Such an $x$ exists by minimality of $m$ and the maximum
+is positive. Every step is a translation on each piece of a finite
+measurable partition.
+
+Suppose steps $r\le s$ on inputs $t,t'$ have the same output
+$y=t+x=t'+x'$. We show by induction that the same indices were
+selected on both paths at all steps before $r$. The same earlier
+indices force the same next target $q$. On the first path the
+scores are $q-y+x$. Their winning index $i$ has $x_i=0$ since
+$x$ survived. Therefore $i$ is the first maximizer of $q-y$:
+all increments are nonnegative and its own is zero. The second
+path gives the same first maximizer, proving the induction.
+
+At step $r$ both paths now take $x$. If $r<s$, the index $k$
+chosen then on the second path has $x'_k=0$. But
+$x_k-t'_k=x'_k-t_k<0$, impossible for a winning score. Hence $r=s$,
+$x=x'$ and $t=t'$. The $m$ copies have disjoint images in $K+X$.
+\end{proof}
+
+For arbitrary target sets on a simplex the same conclusion holds
+with outer volume, by retaining one representative of each support.
+We do not establish the comparison for arbitrary convex bodies.
+
+
+\section{From finite sets to probability measures}\label{sec:pass}
+
+The remaining sections prove Theorems~\ref{measure}, \ref{N-class} and~\ref{N-comparison}. In Sections~\ref{sec:pass}--\ref{sec:gap} $U$ denotes the interior of $K$, the set of
+targets is called $S$, and its points are also called labels. We first compare the envelope of the translates of a measure with sumsets of finite sets.
+In this section $V_\mu(S)$ is defined as in Section~\ref{sec:intro} for any finite $S\subset\R^d$ and any Borel probability measure $\mu$ on $\R^d$.
+
+Let $S$ be finite and nonempty and $C$ be a nonempty Borel set in
+$\R^d$.
+
+\begin{lemma}\label{L-pass}
+Let $W$ be a Borel subset of $C$. For constants $b,c$ suppose
+every finite $F\subseteq C$ satisfies
+\begin{equation}\label{L-finite}
+ \card(F+S)\ge b\card F+c\card(F\cap W).
+\end{equation}
+Then every probability with $\mu(C)=1$ satisfies
+$V_\mu(S)\ge b+c\mu(W)$.
+\end{lemma}
+
+\begin{proof}
+First put arbitrary nonnegative weights on finitely many points of
+$C$. At each level $v\ge0$ take $F$ to consist of the points with
+weight greater than $v$. Integrating in $v$ gives the weighted
+inequality. Each point of the sumset counts with the largest
+weight among its representations.
+
+Take a basis over the rationals for the rational span of all
+differences $x-y$ with $x,y\in S$. Divide all basis vectors by one common positive
+integer so each difference has integer coordinates in the resulting
+basis. Let $G=G_N$ consist of the integer combinations of these
+vectors with coefficients between $-N$ and $N$. They are distinct.
+In rank zero take $G=\{0\}$.
+As $N$ tends to infinity, the ratio $\card(G+S)/\card G$ tends to one. To see this, subtract
+one label from $G+S$. The result contains $G$ and lies in a box
+enlarged by a fixed number of steps in each coordinate.
+
+Let $\lambda_g$ be the law of $t-g$ for $t$ of law $\mu$, and set
+$\lambda=\sum_{g\in G}\lambda_g$, $p_g=d\lambda_g/d\lambda$.
+For $\lambda$-almost every $u$ give weight $p_g(u)$ to $u+g$ for
+each $g\in G$. All positive weights lie in $C$ almost everywhere.
+Integrate the finite weighted inequality with respect to $\lambda$.
+The right side in \eqref{L-finite} becomes $\card G(b+c\mu(W))$.
+For a fixed $q\in G+S$ the left side counts
+\[
+ \int\max_{g+x=q} p_g\,d\lambda\le V_\mu(S),
+\]
+since the relevant $\lambda_g$ are the $\mu_x$ translated by the
+common vector $-q$. Thus $\card(G+S)V_\mu(S)\ge\card G(b+c\mu(W))$.
+Divide by $\card G$ and pass
+to the limit.
+\end{proof}
+
+For any finite set $S\subset\R^d$ and any nonempty Borel set $C\subseteq\R^d$ this gives the identity
+\begin{equation}\label{L-inf}
+ \inf_{\mu(C)=1} V_\mu(S)
+   =\inf_{\varnothing\ne F\subseteq C,\ F\ {\rm finite}}
+       \frac{\card(F+S)}{\card F}.
+\end{equation}
+Here $\mu$ runs over the Borel probability measures. The lemma with $c=0$ gives one inequality, and uniform measures on finite sets give the other.
+For $S=\varnothing$ both sides are zero.
+
+\section{The light count against finite sets}\label{sec:finitecount}
+
+In this section and the next $S\subseteq\partial K$ is a set such that no light serves three of its points. We prove
+$\card(F+S)\ge m(S)\card F$ for every finite $F\subset U$, and hence the first inequality of Theorem~\ref{measure}. The argument also gives a strict estimate
+when $U\cap\operatorname{supp}\mu$ is connected.
+
+\begin{proposition}\label{L-connected}
+Let $S$ consist of extreme points of $K$, no three of which share a light, let some light serve two of them, and let $\mu$ be a Borel probability measure with $\mu(U)=1$ such that
+$C=U\cap\operatorname{supp}\mu$ is connected. There is a nonempty relatively open $W\subseteq C$, depending only
+on $K,C,S$, such that
+\[
+ V_\mu(S)\ge m(S)+2^{-\card S}\mu(W).
+\]
+\end{proposition}
+
+We give the finite argument in detail to locate the gain that will
+survive the passage to a measure on a possibly thin support.
+Take any $C\subseteq U$ and finite $F\subseteq C$. Fix a subset
+$T\subseteq S$ of odd size $2p+1$. We will prove
+\begin{equation}\label{L-odd}
+ \card(F+T)\ge (p+1)\card F.
+\end{equation}
+For connected $C\ne\varnothing$, extreme labels and $p\ge1$
+we will find a nonempty relatively open $W\subseteq C$ such that
+for every such $F$
+\begin{equation}\label{L-gap}
+ \card(F+T)\ge (p+1)\card F+2^{-p-1}\card(F\cap W).
+\end{equation}
+
+\subsection*{Images and their multiplicities}
+
+The case $p=0$ of \eqref{L-odd} is immediate. Take $p\ge1$.
+As in Sections~\ref{sec:count}--\ref{sec:odd} use two partial maps on $T$.
+For $t\in F$ and $i\ne j$ let
+\[
+ L(i)=j\iff t-i\text{ lights }j,\qquad
+ D(i)=j\iff t+j-i\in F .
+\]
+The first map uses illumination in $K$. The second now tests only
+the finite set. We have $D\subseteq L$, since $t-i$ already
+lights $i$ and cannot light two further labels.
+Reciprocal $D$-arrows require short pairs by subtraction. Short
+pairs form a matching, since given $v,v+2(j-i),w,w+2(k-i)\in U$,
+the translation taking $i$ to $(v+w)/2$ also takes $j,k$ into $U$.
+No directed triangle $i\to j\to k\to i$ occurs in $D$. With
+$a=(i+j+k)/3$ we have
+\[
+ t+i-a=\tfrac23(t+i-k)+\tfrac13(t+k-j)\in U
+\]
+and similarly for the other two points, a contradiction.
+
+Extend the short pairs to a partition of $T$ into $p$ pairs and
+one singleton $z$. Independently and uniformly select one member
+of each pair for $Q$. At fixed $t$ let
+$A=T\setminus(Q\cup L(Q))$ be the missed labels, with undefined
+values ignored. For a set of labels $B$ write $e(B)$ for the number
+of $D$-arrows within $B$. Then
+\[
+ 2\card(F+Q)\ge 2p\card F-\sum_{t\in F}e(Q)
+\]
+by the first two terms of inclusion and exclusion.
+
+For $a\in A(t)$ count $t+a$, necessarily outside $F+Q$. If
+$t+a=t'+b$ with both representations counted, then $b\in A(t)$.
+Indeed if $t-i$ lit $b$ with $i\in Q$, so would
+$t'-i=t-i+a-b$, by combining an interior step from $b$ with $a$
+by convexity. Also $t+a-b\in F$ gives $D(b)=a$ when $a\ne b$.
+Thus the multiplicity at $t+a$ is at most one plus the indegree
+$h$ of $a$ in $D$ restricted to $A(t)$. Sum $2/(1+h)\ge2-h$.
+If $J_Q$ counts points of $(F+T)\setminus(F+Q)$ not counted at all,
+we get
+\[
+ 2(\card(F+T)-\card(F+Q))\ge
+ \sum_{t\in F}(2\card A-e(A))+2J_Q .
+\]
+Consequently
+\begin{align}
+ 2\card(F+T)-(2p+1)\card F
+   &\ge \sum_{t\in F}\E_Q\Phi(t,Q)+2\E_Q J_Q,\label{L-count}\\
+ \Phi(t,Q)&=(\card A-1-e(Q))+(\card A-e(A)).\notag
+\end{align}
+Lemma~\ref{comb} gives
+$\E_Q\Phi(t,Q)\ge1$, strictly if any paired label has undefined $L$.
+Its proof uses only $D\subseteq L$, partial maps with no loops,
+absence of directed triangles in $D$ and separation of reciprocal
+$D$-pairs by the selections. These hold for our finite test.
+This proves \eqref{L-odd}.
+
+\subsection*{A fixed relatively open set}
+
+Suppose $C$ is connected and nonempty and all labels are extreme.
+If some paired $i$ has undefined $L(i)$ throughout a nonempty
+relatively open $W\subseteq C$, the lemma improves the mean by
+at least $2^{-p}$ there by integrality on the $2^p$ choices.
+This proves \eqref{L-gap}. Here $L$ makes sense on all of $C$.
+Otherwise for each paired $i$ the relative closures of
+\[
+ O_j=\{t\in C:t-i\text{ lights }j\},\quad j\in T\setminus\{i\},
+\]
+cover $C$.
+
+First suppose there is a paired label $i'$ with
+$(C+i')\cap(C+z)=\varnothing$. Let $i$ be its partner.
+Choose a linear functional $\ell$ strictly maximized at $i$ among
+the labels in $T$ and taking distinct values there, by extremality
+and perturbation. Take $W$ where $\ell(t)-\inf_C\ell$ is less than
+the minimum positive gap between label values. At every
+$t\in F\cap W$ the $D$-arrows strictly increase $\ell$ on labels,
+so $D(i)$ is undefined. The missed set $A$ is nonempty, since
+$p$ selected lights hit at most $2p$ labels. Its arrows are acyclic,
+so the second bracket of $\Phi$ is at least one. The first bracket
+is nonnegative, since it counts $p$ minus the sum of $e(Q)$ and the
+number of distinct $L$-images of $Q$ outside $Q$.
+
+If $\Phi\ge2$ for some choice, its mean is at least $1+2^{-p}$.
+Otherwise the first bracket always vanishes. Hence $v=L(i)$ exists
+and is in $\{i',z\}$. An undefined value would waste a selection
+and a value in another pair would waste one when $i,v$ are both
+selected, since $D(i)$ is undefined. There is no $D$-arrow into $v$.
+An arrow from a different pair would duplicate the image $v$
+when its source and $i$ are selected together. Within $\{i,i',z\}$
+the only remaining possibility would join $i'$ and $z$, excluded
+by the assumed disjointness.
+
+Thus $t+v$ has a unique representation in $F+T$. For every selection
+containing $i$, this point is outside $F+Q$ and uncounted, since $v$
+is lit. These omissions are distinct across such $t$ by uniqueness.
+Thus each $t$ in this second alternative adds at least one to
+$2\E_Q J_Q$. Together the alternatives prove \eqref{L-gap}.
+
+In the remaining case $C+z$ meets every $C+i$ for paired $i$.
+For fixed paired $i$, the set $O_z$ is nonempty. The relative closure
+of $O_z$ is disjoint from that of each other $O_j$. Indeed at a
+common closure point, $t-i$ still lights $i$ since $t\in U$.
+It lies in the closures of the cones of lights of $z,j$.
+A small positive multiple of a common light for $z,j$ added to
+$t-i$ would illuminate all three, since an open convex cone
+contains its sum with its closure. This is the separation of
+lighting regions in Section~\ref{sec:odd}, now relative to $C$.
+Connectedness and the finite cover by closures force all $O_j$
+other than $O_z$ to be empty. Varying $i$, the translates $C+i$
+for paired labels are mutually disjoint.
+
+Choose $\ell$ uniquely maximized among the labels at $z$. For
+$t$ in the relatively open set $W$ where $\sup_C\ell-\ell(t)$
+is less than the smallest gap from $z$ to another label,
+$t+z$ has no other representation with input in $C$. Hence
+$\card(F+T)\ge2p\card F+\card(F\cap W)$, giving \eqref{L-gap}.
+
+\subsection*{Combining the components}
+
+Use the compatibility graph on $S$. By Section~\ref{sec:lights},
+$m(S)=\card S-\nu_G$ for maximum matching size $\nu_G$.
+For a Tutte--Berge maximizing deletion set $B$ of largest size,
+all components of $G-B$ are odd and
+\[
+ m(S)=\frac{\card S-\card B+\card\{\text{components of }G-B\}}2.
+\]
+Different components have disjoint unions of translates of $U$.
+Summing \eqref{L-odd} over them gives $\card(F+S)\ge m(S)\card F$.
+
+If $B$ is nonempty and the labels are extreme, any one deleted label
+has an exclusive set $W$ obtained by maximizing a functional there
+among labels and taking inputs near its supremum on $C$ as above.
+If $B$ is empty and a compatible pair exists, one component
+has size at least three and supplies \eqref{L-gap} for connected $C$.
+Either way the coefficient $2^{-\card S}$ suffices.
+Lemma~\ref{L-pass} with $C=U$ and $c=0$ gives $V_\mu(S)\ge m(S)$ for every $\mu$.
+For the proposition use Lemma~\ref{L-pass} on $C=U\cap\operatorname{supp}\mu$.
+Every nonempty relatively open $W$ there has positive mass since
+$\mu(C)=1$. Pairwise antipodal labels require separate lights and
+their translates of $U$ are disjoint. This proves
+the first inequality of Theorem~\ref{measure}, including the immediate empty case, its last statement, and Proposition~\ref{L-connected}.
+
+\section{A gap that does not depend on the measure}\label{sec:gap}
+
+We prove the second inequality of Theorem~\ref{measure}. Let $S$ consist of extreme points of $K$, no three of which share a light, and suppose
+that some light serves two points of $S$. We find a constant $\delta(K,S)>0$ such that
+\begin{equation}\label{M-finitegap}
+ \card(F+S)\ge (m(S)+\delta(K,S))\card F
+ \quad\text{for every finite }F\subset U .
+\end{equation}
+By Lemma~\ref{L-pass} this gives $V_\mu(S)\ge m(S)+\delta(K,S)$ for every Borel probability measure $\mu$ with $\mu(U)=1$. For normalized
+volume the strict inequality is part of Theorem~\ref{main}. The proof uses coincidences of three or more representations and a bounded descent.
+
+\subsection{Two estimates on an odd set}
+
+Fix $T\subseteq S$ of odd size $n=2p+1$, $p\ge1$. We will
+prove that
+\[
+ G=2\#(F+T)-(n+1)\#F
+\]
+is at least a positive constant times $\#F$, uniformly over finite
+nonempty $F\subset U$. At $t\in F$ use the two partial maps on
+distinct labels of $T$ from Section~\ref{sec:finitecount},
+\[
+ D(i)=j\iff t+j-i\in F,\qquad
+ L(i)=j\iff t-i\text{ lights }j .
+\]
+They are single valued by the lighting hypothesis and $D$ is a
+restriction of $L$. Write $i\to j$ for $D(i)=j$ and $r$ for
+the number of missing labels (undefined $D$). Call $t$ full
+if $r=0$. A reciprocal pair must be short, short pairs form
+a matching and directed triangles are impossible, by
+Section~\ref{sec:finitecount}. We also use the following one-step observation. If $i\to j\to k$ on three distinct
+labels, then at $t+k-j$ the label $i$ is missing with $L(i)=j$.
+Indeed adding $k-j$ to a light of $j$ preserves illumination of $j$
+by convexity. An arrow $i\to j$ at the new input would require $t+k-i\in F$,
+impossible since $t-i$ already lights $i,j$.
+
+Extend the short pairs to a partition into $p$ pairs and a singleton
+$z$. Select one from each pair independently and uniformly for $Q$.
+At an input $t$ put $W=T\setminus(Q\cup L(Q))$, ignoring undefined
+values (this set was called $A$ in Section~\ref{sec:finitecount}), and let $e(B)$ count arrows of $D$ within $B$. Write
+\[
+ \Phi=(\#W-1-e(Q))+(\#W-e(W)),\qquad
+ A=\{t\in F:\E_Q\Phi>1\}.
+\]
+Both brackets are nonnegative. The first counts $p$ less the sum
+of $e(Q)$ and the number of distinct $L$-destinations from $Q$
+outside $Q$. The second counts members of $W$ without an arrow
+into $W$. By the finite image count \eqref{L-count} and
+Lemma~\ref{comb},
+\[
+ G\ge\sum_{t\in F}(\E_Q\Phi-1),\qquad \E_Q\Phi\ge1.
+\]
+Thus by integrality on the $2^p$ choices,
+\begin{equation}\label{M-bad}
+ G\ge2^{-p}\#A.
+\end{equation}
+
+\begin{lemma}\label{M-cross}
+If $i,j$ belong to two different pairs, $D(i)$ is undefined
+and $L(i)=j$, then $t\in A$.
+\end{lemma}
+\begin{proof}
+First suppose no choice gives $\Phi=0$. Prescribe $i,j$ in $Q$.
+We can complete it to meet every directed cycle.
+Reciprocal cycles are automatically met. Any $s$ longer cycles
+avoiding $i,j$ have at least $4s$ vertices by disjointness
+and the triangle exclusion. At most three vertices are unavailable
+(the two partners and $z$), so these cycles meet at least
+$\lceil(4s-3)/2\rceil\ge s$ available pairs. Apply Hall's theorem
+as in Lemma~\ref{comb}. Now $W$ is nonempty since $p$ lights
+hit at most $2p$ targets. Its arrows are acyclic, so the second
+bracket is positive. The selection of $i$ contributes to the first
+bracket, since its $L$-destination is selected and it has no
+$D$-arrow. Thus some choice has $\Phi\ge2$.
+
+When some choice gives zero, we need one unused contribution in
+the proof of Lemma~\ref{comb}. We detail how we use its count.
+Set aside pairs sending $L$-arrows to each other. Write $P$ for
+the number of remaining pairs, $H$ for the number of $L$-arrows
+from them to set-aside pairs, and $J$ for the number of undefined
+$L$-values among those remaining pairs. In the notation of that
+proof $N$ counts exceptional vertices, those in the last loss
+case with their two remaining predecessors paired together.
+The proof gives
+\[
+ P\ge3,\qquad 2N\le P-3,\qquad
+ 8\E_Q\Phi\ge 2P+3H+5J-N.
+\]
+For $P=3$ it also gives $H\ge1$. Thus the bound exceeds eight
+except possibly at $P=4$, $N=H=J=0$.
+
+The pair containing $i$ was not set aside since $L(i)=j$.
+Neither was that of $j$, since $H=0$. In the decomposition
+of $\Phi$ in that proof, in addition to the terms for unselected
+vertices, a selected vertex with undefined $D$ and selected
+$L$-destination contributes one. For $i$ this is worth two units
+in $8\E_Q\Phi$. At most one was used in the displayed bound.
+Indeed the only loss charged against such contributions is in the case
+of a single remaining predecessor $u$ of $v$ with $D(v)=u$,
+where only one of the two units is spent. For $u=i$ this can
+occur only at $v=j$. The other unit therefore improves the
+bound to at least nine.
+\end{proof}
+
+Let $A^+=F\cap(A+T-T)$. It contains $A$ and has size at most
+$n^2\#A$. Outside $A^+$, if $i\to j$ between different pairs
+then $j$ is missing. Indeed a further step $j\to k$ could not
+return to $i$, since reciprocal arrows are paired. The one-step
+observation and Lemma~\ref{M-cross} would put $t+k-j$ in $A$.
+
+For $u\in F+T$ let $l(u)$ count its representations. We have
+the exact identity
+\begin{equation}\label{M-surplus}
+ G=\sum_{t\in F}(r(t)-1)+\sum_{u\in F+T}(l(u)-1)(l(u)-2).
+\end{equation}
+Indeed $\sum l=n\#F$, while $\sum l(l-1)=\sum_t(n-r(t))$
+by counting ordered coincidences.
+
+At a full input outside $A^+$ the arrow $z\to a$ must be
+followed by $a\to a'$ for the partner $a'$ of $a$.
+A return to $z$ is impossible by absence of a short mate for $z$,
+and the preceding exclusion rules out every other pair.
+Now $a'\to a$, since returning to $z$ would close a triangle.
+Thus $t+a$ has representations via $a,a',z$.
+Assign the negative unit of this input in \eqref{M-surplus} to
+its representation via $a$. These assignments are distinct.
+Any output used has $l\ge3$ and one representation via $z$,
+so at most $l-1$ units are assigned, covered by $(l-1)(l-2)$.
+
+Let $B$ be the remaining sum of the output terms after these
+assignments. Put $R=\{t:r(t)\ge2\}$. Only full inputs inside
+$A^+$ can still contribute negatively. Thus
+\begin{equation}\label{M-bound}
+ \#R+B\le G+\#A^+,\qquad \#A^+\le n^2 2^p G.
+\end{equation}
+
+\subsection{Bounded descent}
+
+Suppose $n\ge5$. Choose a linear functional $\ell$ strictly
+maximized among the labels at $z$, taking distinct values there
+and on all remaining labels. This is possible by separation of
+$z$ from the convex hull of the other labels and perturbation.
+Write $\eta$ for the minimum positive gap between label values
+and put $D_0=\lceil(\max_K\ell-\min_K\ell)/\eta\rceil$.
+
+Every $t$ outside $R\cup A^+$ has an arrow $i\to j$ with
+$\ell(j)<\ell(i)$. Otherwise all arrows strictly increase.
+Then $z$ is missing and all paired labels are defined.
+No arrow can join two different pairs. The higher member of
+every pair must therefore send to $z$. Selecting these members
+duplicates an image outside $Q$ since $p\ge2$, giving a positive
+first bracket in $\Phi$. Every choice gives a positive second
+bracket since $W$ is nonempty and acyclic. This puts $t$ in
+$A$, a contradiction.
+
+Moving to $t+j-i$ decreases $\ell$ by at least $\eta$.
+In at most $D_0$ moves we reach $R\cup A^+$. Each starting point
+differs from its endpoint by an integer combination of the $n-1$
+vectors $i-z$ with coefficients of magnitude at most $D_0$.
+No linear independence is needed. Thus \eqref{M-bound} gives
+\[
+ \#F\le(2D_0+1)^{n-1}(\#R+\#A^+)
+     \le(2D_0+1)^{n-1}(1+2n^2 2^p)G.
+\]
+
+\subsubsection*{Three labels}
+
+Let $T=\{z,b,a\}$. By extremality these points are noncollinear.
+Take $\ell(a)>\ell(b)=\ell(z)$ with $\ell$ linear, defining
+$\eta,D_0$ as above using the positive gap.
+At an input with no strictly decreasing arrow, $a$ is missing.
+Unless already in $R$, both $b,z$ are defined.
+If both send to $a$, the output $t+a$ has three representations.
+The one via $a$ cannot have been used since $t$ is not full,
+and the one via $z$ is never used. Thus at least one unit
+of surplus is left there. The set $C_0$ of such inputs has
+$\#C_0\le B$ by injectivity of $t\mapsto t+a$.
+
+Otherwise we have a path $i\to j\to a$ with $\{i,j\}=\{b,z\}$
+since the two cannot be reciprocal. Move horizontally to
+$t'=t+j-i$. Here $j\to i$. If $t'$ has no decreasing arrow
+and lies outside $R$, then $i\to a$. But $t'+a-i$ and $t+a-j$
+are then in $F$ and differ by $2(j-i)$, contradicting the
+choice of $z$. Thus each horizontal move permits stopping or
+a strict descent. At most $2D_0+1$ moves lead to $R\cup C_0$.
+The preceding coefficient count now gives
+\[
+ \#F\le (4D_0+3)^2(\#R+B)
+     \le (4D_0+3)^2(1+n^2 2^p)G.
+\]
+
+\subsubsection*{Completion of the proof of \eqref{M-finitegap}}
+
+In either case half the reciprocal of the last multiplier of $G$
+gives a uniform gain in $\#(F+T)/\#F$ above $(n+1)/2$.
+Use the compatibility graph on $S$ as in Section~\ref{sec:lights}.
+For a largest maximizing deletion set in the Tutte--Berge formula
+all remaining components are odd, and the sum of $(\#T+1)/2$ over
+their vertex sets equals $m(S)$. Their sums with $F$ are disjoint.
+If any component has at least three labels the preceding gain
+therefore suffices. If all are singletons, the deletion set is
+nonempty since $S$ contains a compatible pair.
+
+For a deleted label $v$, choose $\ell$ strictly maximized at $v$
+among $S$ and let $\eta$ be the minimum gap from $v$ to another
+label. If $t+v$ has another representation $t'+j$, move to
+$t'=t+v-j$. This increases $\ell$ by at least $\eta$. Using
+$D_0$ defined with this gap, the same coefficient argument gives
+at least $\#F/(2D_0+1)^{\#S-1}$ exclusive outputs via $v$,
+all outside the component sums. This proves \eqref{M-finitegap} and Theorem~\ref{measure}.
+
+\section{The gap in products}\label{sec:gapproducts}
+
+In a product of convex bodies a light serves a target exactly when its components serve the coordinates of the target.
+Theorem~\ref{measure} applies in one factor at a time, and random matchings connect the factors.
+
+\begin{corollary}\label{M-prod}
+In a nonempty finite product of convex bodies take nonempty sets $S_i$ of extreme
+points of the factors with no three sharing a light within each factor and Borel probability measures $\mu^{(i)}$ on
+the corresponding interiors. Assume all but at most one factor have a random
+matching on $S_i$ with edge probabilities equal to the common
+masses of the corresponding translates, that is, the integrals
+of their pairwise density minima. Assume also that in all but at
+most one factor the positive translate densities agree almost
+everywhere relative to the sum of the translates in that factor, that is, at almost every point all densities that are nonzero there are equal.
+These two exceptional factors need not coincide.
+
+For any $Y\subseteq\prod_i S_i$ containing a compatible pair
+there is a constant $\delta_Y>0$ depending only on the bodies
+and $Y$ such that for every tuple of probability measures with these properties
+\[
+ V_{\otimes_i\mu^{(i)}}(Y)\ge m(Y)+\delta_Y .
+\]
+For pairwise antipodal sets equality holds without the added constant.
+\end{corollary}
+
+By \cite[Theorem 1.4]{PH} the matching assumption holds when each
+$S_i$ has at most eight points or at most one pair $x,y$ with
+$2(x-y)\in U_i-U_i$, where $U_i$ is the corresponding interior.
+
+\begin{proof}[Proof of Corollary~\ref{M-prod}]
+It suffices to use the projections of $Y$ in place of the $S_i$,
+since the hypotheses pass to these subsets. Write $f_{i,a}$ for
+the translate densities relative to the sum of the translates in
+factor $i$, and $w_i(a,b)$ for their common mass, with $w_i(a,a)=1$.
+Represent $a$ by the set of pairs $(u_i,t_i)$ with
+$0\le t_i<f_{i,a}(u_i)$, using the product of that reference
+measure with Lebesgue measure. For any collection $Z$ of tuples
+in any subproduct write $B(Z)$ for the measure of the union of
+the corresponding products of representing sets. Two such products
+meet in measure $Q(x,y)=\prod_i w_i(x_i,y_i)$ over the relevant
+factors. We first work without the density restriction.
+
+Let $\delta$ be the minimum of one and all the constants from
+Theorem~\ref{measure} for subsets of the projections of $Y$ that
+contain a compatible pair. There are finitely many such subsets.
+In any subproduct, if all factors except possibly $i$ admit
+the stipulated matchings, then $B(Z)\ge m(Z)$. Moreover whenever
+$x,y\in Z$ differ in factor $i$,
+\begin{equation}\label{M-pair}
+ B(Z)-m(Z)\ge\delta Q(x,y).
+\end{equation}
+Indeed, draw independent matchings outside $i$. The classes of a matching are its pairs and the unmatched points. For each tuple of
+classes, one from each factor other than $i$, take the set $T$ of labels in factor $i$
+attached to it by $Z$. Use $m(T)$ lights in factor $i$, extending
+them to the class tuple by concatenation. Positive common mass
+implies compatibility and steps may be shortened. The sum of the
+$m(T)$ bounds $m(Z)$, allowing identical sets to count separately.
+For a single factor use one empty tuple of preceding classes.
+
+The expected sum of the corresponding envelopes in factor $i$
+is at most $B(Z)$. This is the slicing in \cite[Lemma 7.1]{PH}
+with $i$ last. Integrate the count of preceding class tuples
+meeting the projection restricted to last labels present at a
+point $(u_i,t_i)$ of the last factor. Each preceding factor has the
+expected class bound by subtracting pair probabilities, since the sum of all pair minima of finitely many densities is at least
+the sum of all of them except a largest one, pointwise. Iteration
+therefore bounds the expectation by the union measure.
+If $Q(x,y)>0$, with probability at least $Q(x,y)$ the two tuples
+agree in all preceding classes, since one factor was omitted
+from the product of probabilities. On that event a set $T$
+contains the two distinct compatible labels in coordinate $i$,
+giving the saving $\delta$ by Theorem~\ref{measure}.
+This proves \eqref{M-pair} and the weak bound.
+
+When every factor of the subproduct admits the matching and $Z$
+contains a compatible pair, let $q_Z$ be the largest $Q$ on distinct
+tuples of $Z$ and $N_Z=\binom{\#Z}{2}$. Taking a differing factor
+of a maximizing pair last gives a saving of at least $\delta q_Z$.
+On the other hand the first two terms of inclusion and exclusion
+and a saving of one light give
+\[
+ B(Z)-m(Z)\ge 1-N_Zq_Z.
+\]
+Together the two bounds give a gap at least $\delta/(N_Z+\delta)$.
+
+For the full product with at least two factors, fix a factor $A$
+outside which all required matching laws exist. At each label $a$
+in this factor let $Y_a$ be the fiber projected onto the remaining
+factors. Put $\beta$ equal to the minimum of one and the preceding
+gap bounds for fibers containing compatible pairs. Then
+\[
+ \sum_a B(Y_a)\ge m(Y)+\beta .
+\]
+Indeed we can light each fiber separately. If none contains a
+compatible pair then their counts sum to $\#Y$, while the assumed
+compatible pair in $Y$ still saves one light.
+Each fiber contributes its union measure unchanged upon adjoining its
+fixed label. Write $N$ for the number of unordered pairs in $Y$
+with different $A$-labels and $q$ for the largest $Q$ on these
+pairs, taking zero when there are none. The intersections between
+different fiber unions cost at most the sum of their cross-pair
+intersection measures. Hence
+\[
+ B(Y)-m(Y)\ge\max(\beta-Nq,\delta q)
+            \ge\frac{\beta\delta}{N+\delta},
+\]
+using \eqref{M-pair} with $i=A$. A single factor already follows
+from Theorem~\ref{measure}.
+
+Finally restore the density hypothesis. For fixed base coordinates
+the representing products are boxes anchored at zero. All
+positive-volume boxes agree in all but at most one side length.
+They are nested and the union has the largest volume. Integration
+therefore gives $B(Y)=V_{\otimes_i\mu^{(i)}}(Y)$ irrespective of
+the choice of $A$. Taking a minimum over the finitely many choices
+of $A$ gives a common positive constant depending only on the
+bodies and $Y$. The pairwise antipodal case follows from
+disjoint interiors.
+\end{proof}
+
+\section{Deleting targets in products}\label{sec:deletion}
+
+We prove Theorems~\ref{N-class} and~\ref{N-comparison}. All target
+sets are finite boundary sets. In this section $Y$ is a set of targets, $K$ is the convex body whose boundary contains it, and $U$ is the interior of $K$.
+For $Y\subseteq X\times S$ this is the product body. An \emph{interior probability} is a Borel probability measure $\mu$ with $\mu(U)=1$. We use the words lit, laminar, reduction and compatibility graph as in Section~\ref{sec:intro}.
+Two distinct targets are compatible if they are lit together, and incompatible pairs are antipodal.
+Throughout, a triple consists of three distinct points. The first result gives the least size at which a reduction can fail.
+
+\begin{theorem}\label{N-sharp}
+For $S$ with compatibility graph the four-vertex path, the least
+size of a subset $Y\subseteq X\times S$ without a reduction, over
+all finite sets $X$ of boundary points of convex bodies with no lit triple, is seven. If the compatibility
+graph of $X$ must be triangle-free, it is nine.
+\end{theorem}
+
+The next estimate is useful even when reduction fails.
+It strengthens the argument of Lemma~\ref{increment} for finite sets.
+We use it also on the examples proving Theorem~\ref{N-class}.
+
+\begin{theorem}\label{N-inc}
+Let $Y$ be a finite set of boundary points of a convex body $K$, and let $Q\subseteq Y$ with $\card Q<m(Y)$. For every interior
+probability $\mu$,
+\[
+ V_\mu(Y)\ge V_\mu(Q)+1 .
+\]
+If some linear functional attains its maximum on $Y$ at two or more
+points and at no point of $Q$, the bound holds with a further positive
+constant depending only on the body, $Y$ and $Q$.
+\end{theorem}
+
+In Theorem~\ref{N-comparison}, for targets in convex position, meaning that each is a vertex of
+their convex hull, \eqref{N-comp} gives equality precisely for pairwise
+antipodal sets. The reverse implication follows from disjointness
+of the open translates. The comparisons extend Theorem~\ref{measure}
+to some families with lit triples. The product estimate of Section~\ref{sec:gapproducts}
+uses product laws and additional hypotheses on the factors.
+
+\subsection{Finite expansions and the increment}
+
+We need two lemmas for the measure comparison. For a nonempty
+finite set $F\subset U$ write $F+Y$ for its sumset with $Y$.
+With the uniform probability on $F$ the envelope has mass
+$\card(F+Y)/\card F$.
+
+\begin{lemma}\label{N-pass}
+Suppose $Q\subseteq Y$, $Y\ne\varnothing$, and
+\[
+ \card(F+Y)-\card(F+Q)\ge b\card F
+\]
+for all finite $F\subset U$. Then $V_\mu(Y)-V_\mu(Q)\ge b$
+for every interior probability.
+\end{lemma}
+\begin{proof}
+We adapt Lemma~\ref{L-pass} to the difference. For weights on
+a finite set use their common superlevel sets for $F$ and
+integrate in the level. Each cardinality on the left becomes a
+sum over outputs of the maximum input weight among their
+representations. The right side is $b$ times the total weight.
+
+Take a basis over the rationals of the rational span of label
+differences, dividing the basis vectors by a common positive
+integer so these differences have integer coordinates. Let $G$ be
+the set of integer combinations with coefficients in $[-N,N]$.
+These are distinct. Use $G=\{0\}$ in rank zero. As $N$ grows,
+the size of the union of $G+y$ over $Y$, divided by $\card G$,
+tends to one, as does the corresponding ratio for the intersection
+over any nonempty subset. Indeed the finitely many shifts relative
+to any one translate affect only bounded layers of the box.
+
+Let $\lambda$ be the sum over $g\in G$ of the laws of $t-g$
+for $t$ of law $\mu$. At base point $u$ assign to $u+g$ the
+density of the corresponding law relative to $\lambda$.
+Almost everywhere all positive weights are on $U$. Their total
+weight integrates to $\card G$. For an output $u+p$, the integrated
+maximum for $Y$ is at most $V_\mu(Y)$, since for $g+y=p$ the
+corresponding law is the translate by $-p$ of $\mu_y$, the law
+of $t+y$. For $p\in\bigcap_{q\in Q}(G+q)$ the analogous integral
+for nonempty $Q$ is exactly $V_\mu(Q)$, since all its labels occur.
+Thus the integrated difference gives
+\[
+ \card(G+Y)V_\mu(Y)-
+ \card\Bigl(\bigcap_{q\in Q}(G+q)\Bigr)V_\mu(Q)\ge b\card G,
+\]
+omitting the subtracted term for empty $Q$. Divide and pass to the limit.
+\end{proof}
+
+Here is a way to pass a gain on a face to the full family.
+\begin{lemma}\label{N-threshold}
+Let $Q\subseteq Y$ and suppose that for every finite $G\subset U$
+\[
+ \card\bigl((G+Y)\setminus(U+Q)\bigr)\ge k\card G .
+\]
+Let $T$ be the nonempty set of maximizers on $Y$ of a linear
+functional $\ell$. Suppose for some $\delta>0$ that
+\[
+ \card(G+T)-\card(G+(T\cap Q))\ge(k+\delta)\card G
+\]
+for all these $G$. Then $V_\mu(Y)-V_\mu(Q)\ge k+\gamma$
+for a constant $\gamma>0$ independent of $\mu$.
+\end{lemma}
+\begin{proof}
+If $Q\subseteq T$, apply Lemma~\ref{N-pass} directly.
+Otherwise put $q=\card(Q\setminus T)$, $b=\max_Y\ell$,
+$\eta=b-\max_{Q\setminus T}\ell>0$, and
+$D=1+\lfloor(\max_K\ell-\min_K\ell)/\eta\rfloor$.
+For a finite $F\subset U$ write
+\[
+ C=(F+Y)\setminus(F+Q),\qquad E=\card C-k\card F .
+\]
+Let $G$ consist of inputs of $F$ at height at least $h$ under
+$\ell$, and write $N(h)=\card G$. Inputs below $h$ supply at
+least $k(\card F-N(h))$ points of $C$ below $h+b$, by the first
+hypothesis. In $G+T$, all points are at or above $h+b$. Those
+with a representation by $T\cap Q$ must use an input of $G$,
+and those represented via $Q\setminus T$ an input of height at
+least $h+\eta$. Therefore at least
+$(k+\delta)N(h)-qN(h+\eta)$ further points of $C$ remain.
+It follows that $\delta N(h)\le E+qN(h+\eta)$. Starting at
+$\min_K\ell$ and iterating $D$ times gives
+\[
+ E\ge\gamma\card F,\qquad
+ \gamma=\delta\bigg/\sum_{j=0}^{D-1}(q/\delta)^j.
+\]
+Apply Lemma~\ref{N-pass}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{N-inc}]
+Let $G\subset U$ be finite. For $t\in G$ select the first $i$ in a fixed order on $Y$ missed
+by every $t-q$, $q\in Q$. Such an $i$ exists since $\card Q<m(Y)$.
+As in the proof of Lemma~\ref{increment}, the outputs $t+i$ are distinct and outside
+$U+Q$. Indeed for each $q$ a supporting normal at $i$ evaluates
+nonnegatively on $t-q$, by separating the ray from the interior.
+If $t+i=s+j$, this normal also evaluates nonnegatively on
+$s-q=t-q+i-j$. Thus $i$ remains eligible at $s$. For two selected
+outputs interchange $i,j$ and use priority to get $i=j$ and $s=t$.
+This proves the first hypothesis of Lemma~\ref{N-threshold} with $k=1$,
+which alone suffices for the weak bound by Lemma~\ref{N-pass}.
+
+For the second part let $T$ be the set of maximizers of the given functional on $Y$. For distinct $v,w\in T$, decompose $G$ into maximal strings of
+consecutive points at step $v-w$. Each has at most
+$L=1+\lfloor\operatorname{diam}(K)/\|v-w\|\rfloor$ members.
+The two translates together have one extra point per string.
+Thus $\card(G+T)\ge(1+1/L)\card G$. If $T$ avoids $Q$, the second
+hypothesis holds and the uniform improvement follows.
+\end{proof}
+
+\subsection{Reduction and comparison}
+
+A light serving any term with positive coefficient in a convex
+combination serves the combination as well, by scaling the step
+by that coefficient. Hence a smallest subset preserving the light
+count is in convex position. We can also start by restricting to
+the vertices of the hull.
+
+\begin{lemma}\label{N-reduction}
+If $Y$ admits a reduction then \eqref{N-comp} holds.
+\end{lemma}
+\begin{proof}
+Choose a smallest reduction $R$. It is in convex position since
+a further deletion cannot introduce a lit triple. By
+Theorem~\ref{measure}, $V_\mu(Y)\ge V_\mu(R)\ge m(R)=m(Y)$.
+If $R$ contains a compatible pair, the uniform gap follows by
+the proof in Section~\ref{sec:gap}. The gap in Theorem~\ref{measure} is stated for
+extreme points of the body. Its proof uses extremality only to
+separate the unpaired label from the other labels of an odd subset,
+to ensure noncollinearity of three labels, and to separate a deleted
+label in the final graph argument. Convex position supplies all
+three facts. In particular none of the separating functionals needs
+to expose a point of the whole body.
+
+If $R$ is pairwise antipodal but two vertices of $\conv Y$ are
+compatible, there is a vertex $v$ of $\conv Y$ outside $R$.
+Take $T=\{v\}$, $Q=R$ and $k=0$ in Lemma~\ref{N-threshold},
+using a functional exposing $v$ among the labels. The second
+hypothesis holds with $\delta=1$, proving the gain.
+\end{proof}
+
+A light serves a family in a product exactly when its components
+serve the corresponding projections. In the reverse direction
+concatenate lights and shorten their steps by convexity.
+For $Y\subseteq X\times S$ call the fiber at $x$ a row and the
+fiber at $s$ a column. We also say row for the point $x$ itself, and entry for a point of $Y$.
+
+\begin{proof}[Sufficiency in Theorem~\ref{N-class}]
+It suffices that the $J(s)$ occurring together in each row be
+laminar, still using maximal lit sets on all of $S$.
+In each row keep one representative of each distinct minimal
+$J(s)$ occurring there. The collections retained in a row are
+pairwise disjoint. Therefore two retained entries of the same row
+are incompatible, since a compatible pair extends to a maximal
+lit set. A light meets at most two rows, so the retained subset
+has no lit triple.
+
+For each light on this subset, extend the second labels served by
+it to a maximal lit subset of $S$. Use a second direction serving
+that set, keeping the first direction fixed. Every discarded
+$(x,t)$ has a retained $(x,s)$ with $J(s)\subseteq J(t)$.
+Every modified light serving that representative now serves
+$(x,t)$ too. All replacements work simultaneously, proving the
+reduction. This gives the second condition, which implies the
+third once the six-point example has been constructed.
+\end{proof}
+
+\subsection{Testing necessity with a path and a chord}\label{N-examples}
+
+\begin{proof}[Necessity in Theorem~\ref{N-class}]
+Take $r=2$ or $3$. Use a path of rows $v_1,\ldots,v_{2r+1}$
+and one extra row $x$. Join $x$ to the two endpoints and to
+$v_j$, where $j=2$ for $r=2$ and $j=4$ for $r=3$.
+The larger graph is triangle-free. The smaller has just the triangle
+$x,v_1,v_2$.
+
+To realize the graph, use a product of pentagons, one for each
+nonedge. Use vertices
+\[
+ L=(-1,0),\quad O=(0,-1),\quad R=(1,0),\quad
+ (1,2),\quad(-1,2).
+\]
+Assign the endpoints of the nonedge to $L,R$ in either order,
+and all other rows to $O$. The first coordinate separates $L,R$
+antipodally. Directions $(1,2)$ and $(-1,2)$ serve $L,O$ and
+$R,O$ respectively, by the strict inequalities
+$|u|<1$, $|u|-1<v<2$ for interior points $(u,v)$.
+This gives the specified pairs. Each row has a nonneighbor, so
+the resulting tuples of extreme points are distinct.
+
+For the smaller graph add one factor. In the affine space of a
+probability triangle $\Delta$ with a height coordinate, use the
+convex hull of the base $\Delta\times\{0\}$ and the three edge
+midpoints at height one. Give $x,v_1,v_2$ distinct top vertices
+and the other rows the same vertex as $x$. No direction serves
+all three top vertices, since all three barycentric increments
+would have to be positive. For any one or two, take increments
+summing to zero and positive in the zero coordinates of those
+vertices. With sufficiently large downward speed, each ray reaches
+the relative interior of the base. The open segment to that point
+is interior, since a supporting plane at a point of the segment
+would contain the base and a top vertex. Thus pairs are preserved
+and no lit triple remains. All rows in both constructions are
+extreme in their product body.
+
+Suppose $J(a),J(c)$ intersect and are incomparable. Thus $a,c$ are
+compatible and there are maximal lit sets $D,E$ in $S$ with
+$a\in D$, $c\notin D$, $c\in E$, $a\notin E$.
+Use the following rows of $Y$:
+\[
+\begin{array}{c|cccccccc}
+r&x&v_1&v_2&v_3&v_4&v_5&v_6&v_7\\\hline
+2&\{a,c\}&D&\{a\}&\{c\}&\{c\}&E&-&-\\
+3&\{a,c\}&D&\{a\}&\{a\}&\{a\}&\{c\}&\{c\}&E
+\end{array}
+\]
+Consecutive path rows are jointly lit, so $r+2$ lights suffice.
+With $r+1$ lights the $2r+1$ path rows force exactly one light
+meeting $x$, covering both its entries and one whole path row.
+Indeed such a light meets at most one path row and each other
+light meets at most two. All other path rows would have to be
+paired consecutively. Removing $v_j$ leaves two odd segments,
+so the row served with $x$ must be an endpoint. This contradicts
+maximality of $D$ or $E$. Thus $m(Y)=r+2$.
+
+The two entries of $x$ and the entry of $v_j$ form a lit triple.
+Removing either entry of $x$ allows the other to join the appropriate
+endpoint, leaving an even path. Removing the entry of $v_j$ instead
+lets the two endpoints serve the two entries of $x$ separately,
+leaving two even segments. Each deletion therefore permits $r+1$
+lights. Every reduction would have to omit at least one of those
+entries, which is impossible. This proves necessity in both tests.
+
+When $S$ has no lit triple, the maximal lit sets are exactly its
+edges and isolated vertices. The collections are laminar precisely
+when every edge has an endpoint of degree one, which proves the
+last assertion.
+\end{proof}
+
+Notice that \eqref{N-comp} holds with a uniform gain on these examples
+even for arbitrary $D,E$ as above. Take one target from every
+odd-indexed path row. They are pairwise antipodal, and their number
+is $r+1$. Row $x$ consists of two entries and is exposed by a
+functional on the first factor, since $x$ is a vertex there.
+Apply Theorem~\ref{N-inc}.
+
+For a four-vertex path $b,a,c,d$ as the compatibility graph of $S$,
+replace $D,E$ by $\{b\},\{d\}$ respectively. The argument still
+applies, since neither endpoint can be served along with both
+$a,c$. This gives the examples of sizes seven and nine in
+Theorem~\ref{N-sharp}.
+
+\subsection{The four-vertex path}
+
+Here the edges in $S$ are exactly $ba,ac,cd$, and a label is a point of $S$. Each of the four
+labels is exposed in $\conv S$. Indeed if a label is a convex
+combination of others, each positive contributor must be compatible
+with it. Every light at such a contributor also serves the combination,
+so no contributor can have a second neighbor, since the path has
+no triangle. But no path vertex here has two leaf neighbors.
+
+We first work on a subset $Y$ in which each deletion lowers $m=m(Y)$
+by one. We call such a set critical. Assume it contains a lit triple.
+A row cannot contain both $b$ and $a$, since the second component of
+any light serving $b$ can be replaced to serve both without loss.
+This would make the $a$ entry of the row redundant. Likewise
+$d$ excludes $c$. Each light using an outer label $b$ or $d$ serves
+at most two entries. A light using only inner labels serves at most
+four, with at most two per row.
+
+Up to reversing the path, the lit triple has the form
+\[
+ A=(x,a),\qquad C=(x,c),\qquad I=(y,a),\qquad x\ne y.
+\]
+After each of two deletions partition the remaining entries among
+$m-1$ lights, assigning each entry to just one light. We have
+\begin{equation}\label{N-partitions}
+\begin{array}{c|ccc}
+ \text{deleted entry}&\multicolumn{3}{c}{\text{classes}}\\\hline
+ C& AB & DJ & \cdots\\
+ A& CD & BF & \cdots
+\end{array}
+\end{equation}
+where juxtaposition denotes a class. Indeed after deleting $C$ the
+class containing $A$ must contain an entry $B=(w,b)$, since otherwise
+one could restore $C$ using a second light component serving $a,c$.
+Likewise after deleting $A$ we need $D=(z,d)$ with $C$.
+Now $D$ cannot be alone in the first partition, since it could take
+$C$ back. Similarly $B$ needs a partner in the second.
+Thus $J$ has label $c$ or $d$ and $F$ has label $a$ or $b$.
+The displayed pairs are entire classes. The six entries
+$A,C,I,B,D,J$ are distinct, while $F$ may equal $I$.
+
+Writing $n=\card Y$, we have
+\[
+ 4\le m\le n-3 .
+\]
+Indeed $I$ needs a third class after deletion of $C$, and
+$ACI,DJ,B$ cover six entries. In particular $n\ge7$.
+For $m=4$ there is precisely one further class in each partition,
+of size $n-5$. Thus $n\le9$. Equality would require each last class
+to use two entries of each inner label. But the last class of the first partition
+becomes that of the second by replacing $F$ by $J$, which changes the count
+in $\{a,b\}$. Thus $n\le8$ when $m=4$.
+
+\begin{proof}[Completion of Theorem~\ref{N-sharp}]
+For an obstruction take a smallest subset preserving $m$. It is
+critical and still contains a lit triple. This gives the bound seven.
+Suppose the compatibility graph of $X$ is triangle-free. Rows $w$ and $y$ are distinct
+by the exclusion of $a,b$ in a row and both are neighbors of $x$.
+They are therefore incompatible. In particular $F\ne I$.
+The classes $ACI,BF,DJ$ cover seven distinct entries, so $n\ge8$.
+At eight entries we have $m=4$. With $G$ the eighth entry, the final
+classes of \eqref{N-partitions} are $IFG$ and $IJG$. They must each
+use both inner labels. Hence $F$ has label $a$ and $J,G$ have label
+$c$. The latter two are in different rows and one has row $y$ by
+the two-row limit on $IJG$. Now $z\ne y$ by exclusion of $c,d$ in
+one row. Thus $z,y$ are incompatible as distinct neighbors of $x$.
+Since $J$ shares a light with $D$, it follows that $G=(y,c)$.
+But $ACIG$ is then lit and $BF,DJ$ cover the rest, a contradiction.
+This proves the bound nine.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{N-comparison}]
+In the path case take a smallest subset preserving the light count,
+starting with the vertices of the hull. If this subset is pairwise
+antipodal, apply Lemma~\ref{N-reduction}. Otherwise consider its
+compatibility components separately. The light counts add and so
+do the envelopes by disjointness of open translates across components.
+Each component is critical, and the size or light-count hypothesis
+passes to it. On components without a lit triple use
+Lemma~\ref{N-reduction}. Each nonsingleton component contains a
+compatible pair and is in convex position, so a positive gain on any
+one such component suffices.
+
+Use the notation of \eqref{N-partitions} for a component with a lit
+triple, now denoting this component by $Y$. We first exclude
+$n=8$, $m=5$. Four disjoint lit pairs are impossible, as are disjoint
+lit classes of sizes $3,2,2$, since the last entry could be served
+separately. Thus $F=I$ by $ACI,BF,DJ$. Write $G,H$ for the remaining
+entries. $GH$ is impossible by $ACI,DJ,GH$. In the first partition
+one of $G,H$ must share a light with $I$, and in the second one
+must share a light with $J$. They must be the same entry, say $G$,
+since otherwise these pairs with $AB,CD$ give four disjoint pairs.
+Now $H$ has no neighbor among $I,J,G$. Neither $HA$ nor $HC$ is
+possible, by $HA,BI,CD,JG$ or $HC,AB,DJ,IG$. Finally $HB,ACI,DJ$
+and $HD,ACI,JG$ exclude $B,D$ as neighbors of $H$.
+This contradicts connectedness.
+
+Thus under either hypothesis $m=4$ and $n$ is seven or eight.
+We exhibit three pairwise antipodal entries avoiding a column
+with at least two entries. Since each column is exposed by a
+functional of the second coordinate, Theorem~\ref{N-inc} will give
+the desired uniform gain.
+
+\emph{Seven entries.} We have $F=I$, since otherwise $ACI,BF,DJ$
+suffice. Write $G$ for the remaining entry. Both $IG$ and $JG$
+are lit pairs, so $G$ has label $a$ or $c$. For label $a$, the
+pair $BG$ is impossible by $ACI,BG,DJ$. Thus $B,D,G$ are pairwise
+antipodal and avoid the $c$ column containing $C,J$.
+For label $c$, the pair $CG$ is impossible since then $ACG$ would
+be lit, leaving $BI,DJ$. Thus $B,C,G$ are pairwise antipodal,
+avoiding the $a$ column containing $A,I$.
+
+\emph{Eight entries with $F=I$.} Write $G,H$ for the two others.
+The lit triples $IGH,JGH$ force $J$ to have label $c$ and $G,H$
+to have labels $a,c$ respectively after renaming. If $G,H$ use
+different rows then $I,J$ must also be in those rows. Thus $IGHJ$
+is a lit rectangle, leaving $AB,CD$. If $G,H$ use the same row and
+$CH$ is compatible then $ACGH,BI,DJ$ suffice. Both are impossible.
+Hence $B,C,H$ are pairwise antipodal and avoid the $a$ column.
+
+\emph{Eight entries with $F\ne I$.} The last classes are $IFG$
+and $IJG$ with $G$ the eighth entry. As before $F$ has label $a$,
+$J,G$ have label $c$, and one of $J,G$ has row $y$. If it is $G$
+then $ACIG,BF,DJ$ suffice. Thus $J$ has row $y$. Now $DG$ is
+impossible by $ACIJ,BF,DG$. Hence $B,D,G$ are pairwise antipodal
+and avoid the $a$ column. This completes all cases.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AHZ} D. Aiger, S. Har-Peled and G. \v{Z}u\v{z}i\'c, \emph{Hadwiger's covering
+conjecture in three dimensions}, arXiv:2611.32334 (2026).
+\bibitem{AADK} G. Angulo, S. Ahmed, S. S. Dey and V. Kaibel,
+\emph{Forbidden vertices}, arXiv:1309.2545v2 (2014).
+\bibitem{V} S. Artstein-Avidan, T. Falah and B. A. Slomka,
+\emph{Vertex generated polytopes}, Pure Appl. Funct. Anal. \textbf{10} (2025), no.~5, 1171--1192.
+Lemmas are numbered as in arXiv:2407.20604v1.
+\bibitem{B} E. Badalov, \emph{Seven antipodal points and illumination
+in three dimensions}, 2026, \href{https://doi.org/10.6084/m9.figshare.35188666.v1}{doi:10.6084/m9.figshare.35188666.v1}.
+\bibitem{Bo} V. G. Boltyanski, \emph{The problem of illuminating the boundary of a convex body},
+Izv. Mold. Fil. Akad. Nauk SSSR (1960), no.~10 (76), 77--84 (in Russian).
+\bibitem{DG} L. Danzer and B. Gr\"unbaum, \emph{\"Uber zwei Probleme
+bez\"uglich konvexer K\"orper von P. Erd\H{o}s und von V. L. Klee},
+Math. Z. \textbf{79} (1962), 95--99.
+\bibitem{GM} I. Ts. Gohberg and A. S. Markus, \emph{A problem on covering of convex figures by similar figures},
+Izv. Mold. Fil. Akad. Nauk SSSR (1960), no.~10 (76), 87--90 (in Russian).
+\bibitem{PB} D. Goel, \emph{A volume form of Hadwiger's (1957) illumination bound holds for every finite set in a
+product of ellipsoids}, 2026, \href{https://doi.org/10.5281/zenodo.25710556}{doi:10.5281/zenodo.25710556}.
+\bibitem{PH} D. Goel, \emph{One random pairing meets every volume bound at once when no direction illuminates three of eight
+boundary points}, 2026, \href{https://doi.org/10.5281/zenodo.25725111}{doi:10.5281/zenodo.25725111}.
+\bibitem{Go} Y. Gorodzha, \emph{Fractional illumination and the optimal exponential rate in
+Hadwiger's covering conjecture}, arXiv:2609.23913v1 (2026).
+\bibitem{H} H. Hadwiger, \emph{Ungel\"oste Probleme, Nr. 20}, Elem. Math. \textbf{12} (1957), 121.
+\bibitem{Ko} S. Korsky, \emph{Illuminating convex bodies with $O(d2^d)$ directions}, Hexagon 2612.07713v1 (2026).
+\bibitem{Lee} J. Lee, \emph{Cropped cubes}, J. Comb. Optim. \textbf{7} (2003), 169--178.
+\bibitem{L} F. W. Levi, \emph{\"Uberdeckung eines Eibereiches durch Parallelverschiebung seines offenen Kerns},
+Arch. Math. (Basel) \textbf{6} (1955), 369--370.
+\bibitem{S} A. Schejter, \emph{Illumination of finite boundary sets
+and convex bodies with prescribed cube corners}, Hexagon
+2612.01032v1 (2026).
+\bibitem{T} A. Tolmachev, \emph{Antipodal illumination near the cube}, OpenCombGeo preprint, December 27, 2026.
+\bibitem{W} S. Wu, \emph{Five antipodal points and the illumination
+of a three-dimensional convex body}, arXiv:2612.08811v1 (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,20 +1,23 @@
 # Hadwiger's (1957) Illumination Conjecture Holds for Polytopes Where No Direction Illuminates Three Vertices
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-28)  
+**Version:** `v2` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/HSTXB.FHPCG  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25705722  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25725662  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25705721
 
 ## Abstract
 
-Hadwiger's illumination conjecture says that the boundary of every convex body in ℝᵈ can be illuminated by at most 2ᵈ directions, and that 2ᵈ directions are necessary only for parallelotopes. We prove this for every polytope in which no direction illuminates three vertices. More generally, let X be a set of boundary points of a convex body K such that no direction illuminates three points of X. We prove that the minimum number of directions illuminating X is at most the volume of K + X divided by the volume of K. This ratio is at most 2ᵈ, and 2ᵈ directions are necessary precisely when K is a parallelotope and X contains every vertex of K. The proof counts all unilluminated points after a random choice of directions and uses matching theory to combine the resulting bounds on odd sets. In dimension d ≥ 3 we also prove that every convex body that contains 2ᵈ − 1 pairwise antipodal points and is not a parallelotope has illumination number exactly 2ᵈ − 1, with no restriction on its other extreme points. Together the two results show that 2ᵈ − 1 directions illuminate any 2ᵈ + 2 boundary points of a convex body in dimension d ≥ 3 that is not a parallelotope.
+Hadwiger's illumination conjecture says that the boundary of every convex body in ℝᵈ can be illuminated by at most 2ᵈ directions, and that 2ᵈ directions are necessary only for parallelotopes. We prove this for every polytope in which no direction illuminates three vertices. More generally, let X be a set of boundary points of a convex body K such that no direction illuminates three points of X. We prove that the minimum number of directions illuminating X is at most the volume of K + X divided by the volume of K. This ratio is at most 2ᵈ, and 2ᵈ directions are necessary precisely when K is a parallelotope and X contains every vertex of K. The minimum number of directions is also at most the least mass of a measure that majorizes all translates, by points of X, of any one probability measure on the interior of K. If X consists of extreme points and some direction illuminates two of them, then this mass exceeds the minimum number of directions by a positive constant that does not depend on the probability measure. For products we characterize the finite sets S of boundary points such that, for every set X as above, each subset of X × S contains a subset with the same illumination number in which no direction illuminates three points. In dimension d ≥ 3 we also prove that every convex body that contains 2ᵈ − 1 pairwise antipodal points and is not a parallelotope has illumination number exactly 2ᵈ − 1, with no restriction on its other extreme points. Together with the volume bound this shows that 2ᵈ − 1 directions illuminate any 2ᵈ + 2 boundary points of a convex body in dimension d ≥ 3 that is not a parallelotope.
 
 ## Contents
 
-- `paper/hadwiger_illumination_no_triple_v1.pdf`: the paper (v1, 13 pages).
-- `paper/hadwiger_illumination_no_triple_v1.tex`: its LaTeX source.
+- `paper/hadwiger_illumination_no_triple_v2.pdf`: the paper (v2, 26 pages).
+- `paper/hadwiger_illumination_no_triple_v2.tex`: its LaTeX source.
+- `lean/`: placeholder folder (will hold the Lean proof of this paper when available).
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -25,7 +28,7 @@ Hadwiger's illumination conjecture says that the boundary of every convex body i
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-28 08:17:31 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981967** (`2026-12-28 08:29:13 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_hadwiger_illumination_no_triple/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_hadwiger_illumination_no_triple/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-28 08:17:31 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981967** (`2026-12-28 08:29:13 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
