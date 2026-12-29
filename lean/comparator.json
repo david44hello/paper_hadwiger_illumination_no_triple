@@ -1,0 +1,26 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HadwigerNoTriple.Paper.theorem_1_1",
+    "HadwigerNoTriple.Paper.corollary_1_2",
+    "HadwigerNoTriple.Paper.theorem_1_3",
+    "HadwigerNoTriple.Paper.corollary_1_4",
+    "HadwigerNoTriple.Paper.theorem_1_5",
+    "HadwigerNoTriple.Paper.theorem_1_6",
+    "HadwigerNoTriple.Paper.theorem_1_7",
+    "HadwigerNoTriple.Paper.theorem_1_8",
+    "HadwigerNoTriple.Paper.proposition_12_1",
+    "HadwigerNoTriple.Paper.proposition_14_1",
+    "HadwigerNoTriple.Paper.corollary_16_1",
+    "HadwigerNoTriple.Paper.theorem_17_1",
+    "HadwigerNoTriple.Paper.theorem_17_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
